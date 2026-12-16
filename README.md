@@ -76,3 +76,8 @@ preserves missing intervals and does not size cooling hardware.
 Read the [English draft](papers/frontier-thermal-replay-en.md) or [download the PDF](papers/frontier-thermal-replay-en.pdf). The draft is
 by `ohhyeongeun` ([ORCID 0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)),
 released under CC BY 4.0. It is not peer reviewed and does not replace the earlier working paper.
+
+Revision 2 adds a held-out chronological ordering comparison: fix the threshold
+from January–September and replay October–December in observed and shuffled
+order. See the [experiment code](benchmarks/frontier_order_experiment.py) and
+[machine-readable results](results/frontier-order-experiment.json).
