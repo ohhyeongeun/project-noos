@@ -70,3 +70,9 @@ missing; the core observed-only Frontier result is unchanged.
 [Observed-segment replay](benchmarks/FRONTIER_THERMAL_REPLAY.md) estimates the
 ideal storage envelope under a hypothetical constant heat-removal rate. It
 preserves missing intervals and does not size cooling hardware.
+
+### Frontier research manuscript
+
+Read the [English draft](papers/frontier-thermal-replay-en.md) or [download the PDF](papers/frontier-thermal-replay-en.pdf). The draft is
+by `ohhyeongeun` ([ORCID 0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)),
+released under CC BY 4.0. It is not peer reviewed and does not replace the earlier working paper.
