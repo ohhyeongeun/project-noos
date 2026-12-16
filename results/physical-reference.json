@@ -1,0 +1,12 @@
+{
+  "source": "https://www.nasa.gov/wp-content/uploads/2021/02/473486main_iss_atcs_overview.pdf#page=5",
+  "physical_scope": "ISS EATCS published design heat-rejection capability, no comparison to population",
+  "reference_eatcs_design_w": 70000,
+  "example_radiator_net_w": 20668514.55056985,
+  "example_to_reference_radiator_ratio": 295.2644935795693,
+  "example_fixed_reserves_w": 3000000,
+  "reserve_to_reference_ratio": 42.857142857142854,
+  "substituted_heat_budget_supports_even_fixed_reserve": false,
+  "example_maintenance_budget_kg_day": 86400,
+  "interpretation": "scale contrast only, not measured performance or transferred ISS capacity"
+}

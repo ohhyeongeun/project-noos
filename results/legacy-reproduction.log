@@ -1,0 +1,4 @@
+legacy_exact_boundary: .3/.1 = 2.9999999999999996 floor = 2 exact = 3
+legacy_other_resource_conflict: joint infeasible, power-only row limit erased (expected 4)
+legacy_boolean_weight: True accepted as weight 1
+legacy_v01_nan: nonfinite per-unit power leaks NaN; v0.1 retained as historical fixture only

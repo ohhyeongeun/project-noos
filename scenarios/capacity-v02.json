@@ -1,0 +1,135 @@
+{
+  "version": "0.2.0",
+  "classification": "illustrative design assumptions; not measurements or forecasts",
+  "compute_operation": "one generic workload-defined scalar operation; not FLOPS or a cognitive equivalence",
+  "profiles": {
+    "biological": {
+      "power_w": 600,
+      "material_kg": 300,
+      "memory_bytes": 200000000,
+      "compute_ops_s": 2000000000,
+      "heat_w": 600,
+      "maintenance_kg_s": 6e-05,
+      "bio_support_slots": 1
+    },
+    "virtual": {
+      "power_w": 500,
+      "material_kg": 30,
+      "memory_bytes": 2000000000000,
+      "compute_ops_s": 4000000000000000,
+      "heat_w": 500,
+      "maintenance_kg_s": 1e-05,
+      "bio_support_slots": 0
+    },
+    "mechanical": {
+      "power_w": 1250,
+      "material_kg": 350,
+      "memory_bytes": 1000000000000,
+      "compute_ops_s": 2000000000000000,
+      "heat_w": 1250,
+      "maintenance_kg_s": 3.5e-05,
+      "bio_support_slots": 0
+    },
+    "bio_embodied": {
+      "power_w": 800,
+      "material_kg": 320,
+      "memory_bytes": 400000000000,
+      "compute_ops_s": 300000000000000,
+      "heat_w": 800,
+      "maintenance_kg_s": 7e-05,
+      "bio_support_slots": 1
+    },
+    "hybrid": {
+      "power_w": 1500,
+      "material_kg": 500,
+      "memory_bytes": 500000000000,
+      "compute_ops_s": 800000000000000,
+      "heat_w": 1500,
+      "maintenance_kg_s": 8e-05,
+      "bio_support_slots": 1
+    }
+  },
+  "archival": {
+    "records": 100000,
+    "bytes_per_record": 20000000000,
+    "other_archive_costs": "omitted; conditional bound only"
+  },
+  "reserves": {
+    "ai": {
+      "power_w": 1000000,
+      "material_kg": 100000,
+      "memory_bytes": 5000000000000000,
+      "compute_ops_s": 500000000000000000,
+      "heat_w": 1000000,
+      "maintenance_kg_s": 0.015,
+      "bio_support_slots": 0
+    },
+    "industry": {
+      "power_w": 2000000,
+      "material_kg": 500000,
+      "memory_bytes": 1000000000000000,
+      "compute_ops_s": 100000000000000000,
+      "heat_w": 2000000,
+      "maintenance_kg_s": 0.035,
+      "bio_support_slots": 250
+    }
+  },
+  "budget": {
+    "power_w": 240000000,
+    "material_kg": 20000000,
+    "memory_bytes": 100000000000000000,
+    "compute_ops_s": 200000000000000000000,
+    "heat_w": 0,
+    "maintenance_kg_s": 1,
+    "bio_support_slots": 60000
+  },
+  "radiator": {
+    "area_m2": 50000,
+    "temperature_k": 300,
+    "emissivity": 0.9,
+    "background_k": 3
+  },
+  "scenarios": {
+    "balanced": {
+      "biological": 0.3,
+      "virtual": 0.25,
+      "mechanical": 0.2,
+      "bio_embodied": 0.1,
+      "hybrid": 0.15
+    },
+    "virtual_heavy": {
+      "biological": 0.05,
+      "virtual": 0.8,
+      "mechanical": 0.07,
+      "bio_embodied": 0.03,
+      "hybrid": 0.05
+    },
+    "body_heavy": {
+      "biological": 0.4,
+      "virtual": 0.05,
+      "mechanical": 0.3,
+      "bio_embodied": 0.15,
+      "hybrid": 0.1
+    }
+  },
+  "sensitivity": {
+    "axis": "one-at-a-time deterministic multiplier applied to base engineered budget",
+    "factors": [
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2,
+      4
+    ],
+    "resources": [
+      "power_w",
+      "material_kg",
+      "memory_bytes",
+      "compute_ops_s",
+      "heat_w",
+      "maintenance_kg_s",
+      "bio_support_slots"
+    ]
+  }
+}

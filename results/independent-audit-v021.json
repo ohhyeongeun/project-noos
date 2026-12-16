@@ -1,0 +1,263 @@
+{
+  "method": "independent decimal-SI radiator and rational resource audit, integer binary search",
+  "scenario_checks": {
+    "balanced": {
+      "continuous": 20430.107526881722,
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "bundle_size": 20,
+      "max_integer_total_with_exact_mix": 20420,
+      "integer_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_fails": [
+        "maintenance_kg_s"
+      ]
+    },
+    "virtual_heavy": {
+      "continuous": 28659.39099958167,
+      "binding": [
+        "heat_w"
+      ],
+      "bundle_size": 100,
+      "max_integer_total_with_exact_mix": 28600,
+      "integer_counts": {
+        "biological": 1430,
+        "virtual": 22880,
+        "mechanical": 2002,
+        "bio_embodied": 858,
+        "hybrid": 1430
+      },
+      "next_bundle_fails": [
+        "heat_w"
+      ]
+    },
+    "body_heavy": {
+      "continuous": 17757.00934579439,
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "bundle_size": 20,
+      "max_integer_total_with_exact_mix": 17740,
+      "integer_counts": {
+        "biological": 7096,
+        "virtual": 887,
+        "mechanical": 5322,
+        "bio_embodied": 2661,
+        "hybrid": 1774
+      },
+      "next_bundle_fails": [
+        "maintenance_kg_s"
+      ]
+    }
+  },
+  "single_resource_checks": 42,
+  "joint_grid_balanced": [
+    {
+      "heat_multiplier": 0.5,
+      "maintenance_multiplier": 0.5,
+      "continuous": 8528.20613444308,
+      "binding": [
+        "heat_w"
+      ]
+    },
+    {
+      "heat_multiplier": 0.5,
+      "maintenance_multiplier": 0.75,
+      "continuous": 8528.20613444308,
+      "binding": [
+        "heat_w"
+      ]
+    },
+    {
+      "heat_multiplier": 0.5,
+      "maintenance_multiplier": 1.0,
+      "continuous": 8528.20613444308,
+      "binding": [
+        "heat_w"
+      ]
+    },
+    {
+      "heat_multiplier": 0.5,
+      "maintenance_multiplier": 1.5,
+      "continuous": 8528.20613444308,
+      "binding": [
+        "heat_w"
+      ]
+    },
+    {
+      "heat_multiplier": 0.5,
+      "maintenance_multiplier": 2.0,
+      "continuous": 8528.20613444308,
+      "binding": [
+        "heat_w"
+      ]
+    },
+    {
+      "heat_multiplier": 0.75,
+      "maintenance_multiplier": 0.5,
+      "continuous": 9677.41935483871,
+      "binding": [
+        "maintenance_kg_s"
+      ]
+    },
+    {
+      "heat_multiplier": 0.75,
+      "maintenance_multiplier": 0.75,
+      "continuous": 14536.495248176248,
+      "binding": [
+        "heat_w"
+      ]
+    },
+    {
+      "heat_multiplier": 0.75,
+      "maintenance_multiplier": 1.0,
+      "continuous": 14536.495248176248,
+      "binding": [
+        "heat_w"
+      ]
+    },
+    {
+      "heat_multiplier": 0.75,
+      "maintenance_multiplier": 1.5,
+      "continuous": 14536.495248176248,
+      "binding": [
+        "heat_w"
+      ]
+    },
+    {
+      "heat_multiplier": 0.75,
+      "maintenance_multiplier": 2.0,
+      "continuous": 14536.495248176248,
+      "binding": [
+        "heat_w"
+      ]
+    },
+    {
+      "heat_multiplier": 1.0,
+      "maintenance_multiplier": 0.5,
+      "continuous": 9677.41935483871,
+      "binding": [
+        "maintenance_kg_s"
+      ]
+    },
+    {
+      "heat_multiplier": 1.0,
+      "maintenance_multiplier": 0.75,
+      "continuous": 15053.763440860215,
+      "binding": [
+        "maintenance_kg_s"
+      ]
+    },
+    {
+      "heat_multiplier": 1.0,
+      "maintenance_multiplier": 1.0,
+      "continuous": 20430.107526881722,
+      "binding": [
+        "maintenance_kg_s"
+      ]
+    },
+    {
+      "heat_multiplier": 1.0,
+      "maintenance_multiplier": 1.5,
+      "continuous": 20544.784361909416,
+      "binding": [
+        "heat_w"
+      ]
+    },
+    {
+      "heat_multiplier": 1.0,
+      "maintenance_multiplier": 2.0,
+      "continuous": 20544.784361909416,
+      "binding": [
+        "heat_w"
+      ]
+    },
+    {
+      "heat_multiplier": 1.5,
+      "maintenance_multiplier": 0.5,
+      "continuous": 9677.41935483871,
+      "binding": [
+        "maintenance_kg_s"
+      ]
+    },
+    {
+      "heat_multiplier": 1.5,
+      "maintenance_multiplier": 0.75,
+      "continuous": 15053.763440860215,
+      "binding": [
+        "maintenance_kg_s"
+      ]
+    },
+    {
+      "heat_multiplier": 1.5,
+      "maintenance_multiplier": 1.0,
+      "continuous": 20430.107526881722,
+      "binding": [
+        "maintenance_kg_s"
+      ]
+    },
+    {
+      "heat_multiplier": 1.5,
+      "maintenance_multiplier": 1.5,
+      "continuous": 31182.795698924732,
+      "binding": [
+        "maintenance_kg_s"
+      ]
+    },
+    {
+      "heat_multiplier": 1.5,
+      "maintenance_multiplier": 2.0,
+      "continuous": 32561.362589375753,
+      "binding": [
+        "heat_w"
+      ]
+    },
+    {
+      "heat_multiplier": 2.0,
+      "maintenance_multiplier": 0.5,
+      "continuous": 9677.41935483871,
+      "binding": [
+        "maintenance_kg_s"
+      ]
+    },
+    {
+      "heat_multiplier": 2.0,
+      "maintenance_multiplier": 0.75,
+      "continuous": 15053.763440860215,
+      "binding": [
+        "maintenance_kg_s"
+      ]
+    },
+    {
+      "heat_multiplier": 2.0,
+      "maintenance_multiplier": 1.0,
+      "continuous": 20430.107526881722,
+      "binding": [
+        "maintenance_kg_s"
+      ]
+    },
+    {
+      "heat_multiplier": 2.0,
+      "maintenance_multiplier": 1.5,
+      "continuous": 31182.795698924732,
+      "binding": [
+        "maintenance_kg_s"
+      ]
+    },
+    {
+      "heat_multiplier": 2.0,
+      "maintenance_multiplier": 2.0,
+      "continuous": 41935.48387096774,
+      "binding": [
+        "maintenance_kg_s"
+      ]
+    }
+  ],
+  "limitations": "Conditional specified inputs only; does not empirically calibrate workload coefficients."
+}

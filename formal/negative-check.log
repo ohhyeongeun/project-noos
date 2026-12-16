@@ -1,0 +1,2 @@
+RejectedCapacity.lean:19:26: error: tactic 'decide' proved that the proposition
+Negative check passed: Lean rejected 1,022 balanced bundles (20,440 equivalents).

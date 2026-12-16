@@ -1,0 +1,1082 @@
+{
+  "version": "0.2.3",
+  "model_inputs": "original conditional toy scenarios",
+  "scenarios": {
+    "balanced": {
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    "virtual_heavy": {
+      "status": "bounded",
+      "binding": [
+        "heat_w"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "117790097003799016183/4110000000000000",
+      "continuous_floor": 28659,
+      "bundle_size": 100,
+      "exact_mix_max": 28600,
+      "exact_mix_counts": {
+        "biological": 1430,
+        "virtual": 22880,
+        "mechanical": 2002,
+        "bio_embodied": 858,
+        "hybrid": 1430
+      },
+      "next_bundle_violations": [
+        "heat_w"
+      ],
+      "power_only_exact": "158000000/411"
+    },
+    "body_heavy": {
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/107",
+      "continuous_floor": 17757,
+      "bundle_size": 20,
+      "exact_mix_max": 17740,
+      "exact_mix_counts": {
+        "biological": 7096,
+        "virtual": 887,
+        "mechanical": 5322,
+        "bio_embodied": 2661,
+        "hybrid": 1774
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "23700000/91"
+    }
+  },
+  "sensitivity": [
+    {
+      "resource": "power_w",
+      "factor": "1/2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "5850000/43"
+    },
+    {
+      "resource": "power_w",
+      "factor": "3/4",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "8850000/43"
+    },
+    {
+      "resource": "power_w",
+      "factor": "1",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "power_w",
+      "factor": "3/2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "17850000/43"
+    },
+    {
+      "resource": "power_w",
+      "factor": "2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "23850000/43"
+    },
+    {
+      "resource": "power_w",
+      "factor": "4",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "47850000/43"
+    },
+    {
+      "resource": "material_kg",
+      "factor": "1/2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "material_kg",
+      "factor": "3/4",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "material_kg",
+      "factor": "1",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "material_kg",
+      "factor": "3/2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "material_kg",
+      "factor": "2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "material_kg",
+      "factor": "4",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "memory_bytes",
+      "factor": "1/2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "memory_bytes",
+      "factor": "3/4",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "memory_bytes",
+      "factor": "1",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "memory_bytes",
+      "factor": "3/2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "memory_bytes",
+      "factor": "2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "memory_bytes",
+      "factor": "4",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "compute_ops_s",
+      "factor": "1/2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "compute_ops_s",
+      "factor": "3/4",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "compute_ops_s",
+      "factor": "1",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "compute_ops_s",
+      "factor": "3/2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "compute_ops_s",
+      "factor": "2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "compute_ops_s",
+      "factor": "4",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "heat_w",
+      "factor": "1/2",
+      "status": "bounded",
+      "binding": [
+        "heat_w"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "293370291011397048549/34400000000000000",
+      "continuous_floor": 8528,
+      "bundle_size": 20,
+      "exact_mix_max": 8520,
+      "exact_mix_counts": {
+        "biological": 2556,
+        "virtual": 2130,
+        "mechanical": 1704,
+        "bio_embodied": 852,
+        "hybrid": 1278
+      },
+      "next_bundle_violations": [
+        "heat_w"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "heat_w",
+      "factor": "3/4",
+      "status": "bounded",
+      "binding": [
+        "heat_w"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1000110873034191145647/68800000000000000",
+      "continuous_floor": 14536,
+      "bundle_size": 20,
+      "exact_mix_max": 14520,
+      "exact_mix_counts": {
+        "biological": 4356,
+        "virtual": 3630,
+        "mechanical": 2904,
+        "bio_embodied": 1452,
+        "hybrid": 2178
+      },
+      "next_bundle_violations": [
+        "heat_w"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "heat_w",
+      "factor": "1",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "heat_w",
+      "factor": "3/2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "heat_w",
+      "factor": "2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "heat_w",
+      "factor": "4",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "maintenance_kg_s",
+      "factor": "1/2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "300000/31",
+      "continuous_floor": 9677,
+      "bundle_size": 20,
+      "exact_mix_max": 9660,
+      "exact_mix_counts": {
+        "biological": 2898,
+        "virtual": 2415,
+        "mechanical": 1932,
+        "bio_embodied": 966,
+        "hybrid": 1449
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "maintenance_kg_s",
+      "factor": "3/4",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1400000/93",
+      "continuous_floor": 15053,
+      "bundle_size": 20,
+      "exact_mix_max": 15040,
+      "exact_mix_counts": {
+        "biological": 4512,
+        "virtual": 3760,
+        "mechanical": 3008,
+        "bio_embodied": 1504,
+        "hybrid": 2256
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "maintenance_kg_s",
+      "factor": "1",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "maintenance_kg_s",
+      "factor": "3/2",
+      "status": "bounded",
+      "binding": [
+        "heat_w"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "353370291011397048549/17200000000000000",
+      "continuous_floor": 20544,
+      "bundle_size": 20,
+      "exact_mix_max": 20540,
+      "exact_mix_counts": {
+        "biological": 6162,
+        "virtual": 5135,
+        "mechanical": 4108,
+        "bio_embodied": 2054,
+        "hybrid": 3081
+      },
+      "next_bundle_violations": [
+        "heat_w"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "maintenance_kg_s",
+      "factor": "2",
+      "status": "bounded",
+      "binding": [
+        "heat_w"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "353370291011397048549/17200000000000000",
+      "continuous_floor": 20544,
+      "bundle_size": 20,
+      "exact_mix_max": 20540,
+      "exact_mix_counts": {
+        "biological": 6162,
+        "virtual": 5135,
+        "mechanical": 4108,
+        "bio_embodied": 2054,
+        "hybrid": 3081
+      },
+      "next_bundle_violations": [
+        "heat_w"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "maintenance_kg_s",
+      "factor": "4",
+      "status": "bounded",
+      "binding": [
+        "heat_w"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "353370291011397048549/17200000000000000",
+      "continuous_floor": 20544,
+      "bundle_size": 20,
+      "exact_mix_max": 20540,
+      "exact_mix_counts": {
+        "biological": 6162,
+        "virtual": 5135,
+        "mechanical": 4108,
+        "bio_embodied": 2054,
+        "hybrid": 3081
+      },
+      "next_bundle_violations": [
+        "heat_w"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "bio_support_slots",
+      "factor": "1/2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "bio_support_slots",
+      "factor": "3/4",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "bio_support_slots",
+      "factor": "1",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "bio_support_slots",
+      "factor": "3/2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "bio_support_slots",
+      "factor": "2",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    },
+    {
+      "resource": "bio_support_slots",
+      "factor": "4",
+      "status": "bounded",
+      "binding": [
+        "maintenance_kg_s"
+      ],
+      "reserve_conflicts": [],
+      "continuous_exact": "1900000/93",
+      "continuous_floor": 20430,
+      "bundle_size": 20,
+      "exact_mix_max": 20420,
+      "exact_mix_counts": {
+        "biological": 6126,
+        "virtual": 5105,
+        "mechanical": 4084,
+        "bio_embodied": 2042,
+        "hybrid": 3063
+      },
+      "next_bundle_violations": [
+        "maintenance_kg_s"
+      ],
+      "power_only_exact": "11850000/43"
+    }
+  ]
+}

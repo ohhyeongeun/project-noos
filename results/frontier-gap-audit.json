@@ -1,0 +1,361 @@
+{
+  "source_workbook_sha256": "56a48dd66382896890dfc2e4940ec90f894bb85795ee8e85ea2708dda05796bf",
+  "expected": 52560,
+  "observed": 49869,
+  "missing": 2691,
+  "missing_hours": 448.5,
+  "gap_count": 51,
+  "gap_counts_by_missing_slots": {
+    "1": 11,
+    "2": 2,
+    "6": 1,
+    "31": 1,
+    "36": 6,
+    "37": 4,
+    "38": 1,
+    "40": 1,
+    "45": 2,
+    "50": 1,
+    "52": 1,
+    "53": 1,
+    "54": 1,
+    "60": 2,
+    "62": 1,
+    "65": 1,
+    "67": 1,
+    "70": 1,
+    "72": 1,
+    "80": 1,
+    "81": 1,
+    "85": 1,
+    "92": 1,
+    "96": 1,
+    "98": 1,
+    "107": 1,
+    "119": 1,
+    "139": 1,
+    "162": 1,
+    "383": 1
+  },
+  "largest_gaps": [
+    {
+      "start": "2023-05-26 23:50",
+      "end_exclusive": "2023-05-29 15:40",
+      "missing_slots": 383,
+      "hours": 63.833333333333336
+    },
+    {
+      "start": "2023-06-08 15:00",
+      "end_exclusive": "2023-06-09 18:00",
+      "missing_slots": 162,
+      "hours": 27.0
+    },
+    {
+      "start": "2023-01-23 09:40",
+      "end_exclusive": "2023-01-24 08:50",
+      "missing_slots": 139,
+      "hours": 23.166666666666668
+    },
+    {
+      "start": "2023-08-11 17:10",
+      "end_exclusive": "2023-08-12 13:00",
+      "missing_slots": 119,
+      "hours": 19.833333333333332
+    },
+    {
+      "start": "2023-06-12 22:30",
+      "end_exclusive": "2023-06-13 16:20",
+      "missing_slots": 107,
+      "hours": 17.833333333333332
+    },
+    {
+      "start": "2023-05-23 21:00",
+      "end_exclusive": "2023-05-24 13:20",
+      "missing_slots": 98,
+      "hours": 16.333333333333332
+    },
+    {
+      "start": "2023-05-20 23:40",
+      "end_exclusive": "2023-05-21 15:40",
+      "missing_slots": 96,
+      "hours": 16.0
+    },
+    {
+      "start": "2023-05-24 19:30",
+      "end_exclusive": "2023-05-25 10:50",
+      "missing_slots": 92,
+      "hours": 15.333333333333334
+    },
+    {
+      "start": "2023-05-21 21:40",
+      "end_exclusive": "2023-05-22 11:50",
+      "missing_slots": 85,
+      "hours": 14.166666666666666
+    },
+    {
+      "start": "2023-05-17 23:00",
+      "end_exclusive": "2023-05-18 12:30",
+      "missing_slots": 81,
+      "hours": 13.5
+    },
+    {
+      "start": "2023-05-25 21:20",
+      "end_exclusive": "2023-05-26 10:40",
+      "missing_slots": 80,
+      "hours": 13.333333333333334
+    },
+    {
+      "start": "2023-06-09 23:50",
+      "end_exclusive": "2023-06-10 11:50",
+      "missing_slots": 72,
+      "hours": 12.0
+    },
+    {
+      "start": "2023-05-29 21:50",
+      "end_exclusive": "2023-05-30 09:30",
+      "missing_slots": 70,
+      "hours": 11.666666666666666
+    },
+    {
+      "start": "2023-06-13 22:10",
+      "end_exclusive": "2023-06-14 09:20",
+      "missing_slots": 67,
+      "hours": 11.166666666666666
+    },
+    {
+      "start": "2023-09-13 02:10",
+      "end_exclusive": "2023-09-13 13:00",
+      "missing_slots": 65,
+      "hours": 10.833333333333334
+    }
+  ],
+  "short_slots_filled": 15,
+  "unfilled_slots": 2676,
+  "observed_slot_energy_MWh": {
+    "facility": 101413.20303333334,
+    "signed_heat": 75555.94341882954
+  },
+  "short_gap_only_imputed_MWh": {
+    "facility": 26.7685,
+    "signed_heat": 18.584253673222666
+  },
+  "backtest": {
+    "1": {
+      "blocks": 300,
+      "missing_minutes_per_block": 10,
+      "methods": {
+        "linear": {
+          "points": 300,
+          "facility_MAE_MW": 0.7151458333333334,
+          "heat_MAE_MW": 0.9491146215958961,
+          "facility_p95_AE_MW": 2.648707500000001,
+          "heat_p95_AE_MW": 3.1268448265267192
+        },
+        "previous": {
+          "points": 300,
+          "facility_MAE_MW": 0.8460453333333334,
+          "heat_MAE_MW": 1.138966891917545,
+          "facility_p95_AE_MW": 3.9012650000000004,
+          "heat_p95_AE_MW": 3.933805620874527
+        },
+        "same_time_previous_week": {
+          "points": 281,
+          "facility_MAE_MW": 3.588764056939502,
+          "heat_MAE_MW": 3.19739417309836,
+          "facility_p95_AE_MW": 10.3156,
+          "heat_p95_AE_MW": 9.210197371862078
+        }
+      }
+    },
+    "2": {
+      "blocks": 300,
+      "missing_minutes_per_block": 20,
+      "methods": {
+        "linear": {
+          "points": 600,
+          "facility_MAE_MW": 0.741901,
+          "heat_MAE_MW": 0.9204945531170301,
+          "facility_p95_AE_MW": 2.8325,
+          "heat_p95_AE_MW": 3.1557031605449253
+        },
+        "previous": {
+          "points": 600,
+          "facility_MAE_MW": 0.9140019999999999,
+          "heat_MAE_MW": 1.1376357017860375,
+          "facility_p95_AE_MW": 4.138225000000001,
+          "heat_p95_AE_MW": 4.112117615406381
+        },
+        "same_time_previous_week": {
+          "points": 568,
+          "facility_MAE_MW": 3.5366790492957745,
+          "heat_MAE_MW": 3.3850256216253434,
+          "facility_p95_AE_MW": 9.950375000000001,
+          "heat_p95_AE_MW": 9.340280347081086
+        }
+      }
+    },
+    "3": {
+      "blocks": 300,
+      "missing_minutes_per_block": 30,
+      "methods": {
+        "linear": {
+          "points": 900,
+          "facility_MAE_MW": 0.7940875555555555,
+          "heat_MAE_MW": 1.0314157352545772,
+          "facility_p95_AE_MW": 3.13339125,
+          "heat_p95_AE_MW": 3.5678795133607895
+        },
+        "previous": {
+          "points": 900,
+          "facility_MAE_MW": 1.0739483333333335,
+          "heat_MAE_MW": 1.3924444471329815,
+          "facility_p95_AE_MW": 4.627105,
+          "heat_p95_AE_MW": 5.586813720422472
+        },
+        "same_time_previous_week": {
+          "points": 848,
+          "facility_MAE_MW": 3.404158254716981,
+          "heat_MAE_MW": 3.11120964505589,
+          "facility_p95_AE_MW": 9.958345000000001,
+          "heat_p95_AE_MW": 8.91562843084254
+        }
+      }
+    },
+    "6": {
+      "blocks": 300,
+      "missing_minutes_per_block": 60,
+      "methods": {
+        "linear": {
+          "points": 1800,
+          "facility_MAE_MW": 1.2580002857142858,
+          "heat_MAE_MW": 1.3345425641164097,
+          "facility_p95_AE_MW": 4.526937857142857,
+          "heat_p95_AE_MW": 4.560942554615093
+        },
+        "previous": {
+          "points": 1800,
+          "facility_MAE_MW": 1.6952228333333335,
+          "heat_MAE_MW": 1.7493733138833445,
+          "facility_p95_AE_MW": 6.220234999999999,
+          "heat_p95_AE_MW": 6.0547885134157635
+        },
+        "same_time_previous_week": {
+          "points": 1716,
+          "facility_MAE_MW": 3.564349825174825,
+          "heat_MAE_MW": 3.359577512869872,
+          "facility_p95_AE_MW": 10.177999999999999,
+          "heat_p95_AE_MW": 8.966672628562966
+        }
+      }
+    },
+    "12": {
+      "blocks": 300,
+      "missing_minutes_per_block": 120,
+      "methods": {
+        "linear": {
+          "points": 3600,
+          "facility_MAE_MW": 1.617956485042735,
+          "heat_MAE_MW": 1.5787165033612318,
+          "facility_p95_AE_MW": 5.645333846153849,
+          "heat_p95_AE_MW": 5.488793422520946
+        },
+        "previous": {
+          "points": 3600,
+          "facility_MAE_MW": 2.101387861111111,
+          "heat_MAE_MW": 2.0222518145269293,
+          "facility_p95_AE_MW": 7.520499999999999,
+          "heat_p95_AE_MW": 6.856609649523596
+        },
+        "same_time_previous_week": {
+          "points": 3445,
+          "facility_MAE_MW": 3.499916139332366,
+          "heat_MAE_MW": 3.280440831600122,
+          "facility_p95_AE_MW": 10.246700000000002,
+          "heat_p95_AE_MW": 8.836982099123897
+        }
+      }
+    },
+    "24": {
+      "blocks": 300,
+      "missing_minutes_per_block": 240,
+      "methods": {
+        "linear": {
+          "points": 7200,
+          "facility_MAE_MW": 1.8923317305555556,
+          "heat_MAE_MW": 1.8601337205518043,
+          "facility_p95_AE_MW": 6.604860999999999,
+          "heat_p95_AE_MW": 6.231058634601599
+        },
+        "previous": {
+          "points": 7200,
+          "facility_MAE_MW": 2.3025424861111112,
+          "heat_MAE_MW": 2.2653937839133333,
+          "facility_p95_AE_MW": 8.089534999999998,
+          "heat_p95_AE_MW": 7.479266814211508
+        },
+        "same_time_previous_week": {
+          "points": 6932,
+          "facility_MAE_MW": 3.4873211482977493,
+          "heat_MAE_MW": 3.4012668886078217,
+          "facility_p95_AE_MW": 10.3721,
+          "heat_p95_AE_MW": 9.342425939510324
+        }
+      }
+    },
+    "72": {
+      "blocks": 300,
+      "missing_minutes_per_block": 720,
+      "methods": {
+        "linear": {
+          "points": 21600,
+          "facility_MAE_MW": 2.1700910117960426,
+          "heat_MAE_MW": 2.1166339925485778,
+          "facility_p95_AE_MW": 6.906474246575342,
+          "heat_p95_AE_MW": 6.494200483581404
+        },
+        "previous": {
+          "points": 21600,
+          "facility_MAE_MW": 2.616784074074074,
+          "heat_MAE_MW": 2.5070127969551277,
+          "facility_p95_AE_MW": 7.872130000000001,
+          "heat_p95_AE_MW": 7.38193806032876
+        },
+        "same_time_previous_week": {
+          "points": 20668,
+          "facility_MAE_MW": 3.410484526804722,
+          "heat_MAE_MW": 3.28339070767906,
+          "facility_p95_AE_MW": 9.897459999999997,
+          "heat_p95_AE_MW": 8.923153772374613
+        }
+      }
+    },
+    "144": {
+      "blocks": 239,
+      "missing_minutes_per_block": 1440,
+      "methods": {
+        "linear": {
+          "points": 34416,
+          "facility_MAE_MW": 2.5223122440845476,
+          "heat_MAE_MW": 2.378118956246332,
+          "facility_p95_AE_MW": 7.551601206896552,
+          "heat_p95_AE_MW": 6.872464813935156
+        },
+        "previous": {
+          "points": 34416,
+          "facility_MAE_MW": 2.9083329120176664,
+          "heat_MAE_MW": 2.850049391381033,
+          "facility_p95_AE_MW": 9.172474999999999,
+          "heat_p95_AE_MW": 8.088961479765114
+        },
+        "same_time_previous_week": {
+          "points": 33309,
+          "facility_MAE_MW": 3.3531526824581945,
+          "heat_MAE_MW": 3.210222179809887,
+          "facility_p95_AE_MW": 9.78298,
+          "heat_p95_AE_MW": 8.859858015496702
+        }
+      }
+    }
+  },
+  "caveat": "masking known operations does not validate outage estimates; do not annualize or infer individual gap causes"
+}

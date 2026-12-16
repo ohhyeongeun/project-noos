@@ -1,0 +1,57 @@
+{
+  "source": {
+    "paper": "https://doi.org/10.1038/s41597-024-03913-w",
+    "data_doi": "https://doi.org/10.6084/m9.figshare.24391240.v4",
+    "file_mirror": "https://github.com/m-iml/ML-Optimization-Data-Centers/blob/main/data/Frontier%20HPC%20%26%20Facility%20Data.xlsx",
+    "raw_redistributed": false,
+    "mirror_identity": "Git blob verified; origin bytes not independently verified",
+    "sha256": "56a48dd66382896890dfc2e4940ec90f894bb85795ee8e85ea2708dda05796bf",
+    "git_blob": "971d4b337459d8ded2a4b191e336e9902d0ce2cb"
+  },
+  "data": {
+    "expected_10min_slots": 52560,
+    "timestamp_rows": 49869,
+    "missing_slots": 2691,
+    "invalid_timestamped_numeric_rows": 0,
+    "paired_valid": 49869,
+    "missing_percent": 5.11986301369863,
+    "timestamp_snaps_within_one_second": 760,
+    "max_timestamp_snap_seconds": 0.635,
+    "time_zone": "as recorded; no timezone inferred"
+  },
+  "facility_electric_mw": {
+    "mean": 12.20155243137019,
+    "p95": 18.39132,
+    "max": 28.4924,
+    "it_mean": 11.603451446790592,
+    "accessory_mean": 0.5981009845795986,
+    "max_abs_component_balance_error": 3.552713678800501e-15
+  },
+  "secondary_coolant_heat_mw": {
+    "mean": 9.090530399907303,
+    "p95": 14.70269162672998,
+    "max": 26.33813794247468,
+    "published_column_mean": 9.092653618578522,
+    "reconstruction_mae": 0.004098633858105406,
+    "reconstruction_p95_abs_error": 0.001626752152105837,
+    "reconstruction_max_abs_error": 1.6152589723006499,
+    "workbook_convention_clipped_subloops_with_3_785_l_per_us_gal_max_abs_error": 1.0658141036401503e-14,
+    "rows_with_any_negative_subloop": 286,
+    "negative_reconstruction_count": 68,
+    "heat_exceeds_electric_count": 4,
+    "observed_slot_heat_to_facility_electric_ratio": 0.7450306386042771
+  },
+  "chronological_baseline": {
+    "train_before": "2023-10-01",
+    "train_rows": 36621,
+    "holdout_rows": 13248,
+    "train_heat_to_power_coefficient": 0.7475830300586241,
+    "holdout_mae_mw_unity_on_facility_power": 3.3099939823743423,
+    "holdout_mae_mw_fitted_coefficient": 1.522894973032413
+  },
+  "observed_slot_energy_mwh": {
+    "electric": 101413.20303333334,
+    "secondary_heat": 75555.94341882954,
+    "scope": "observed fixed-width slots only; no gap interpolation or annualization"
+  }
+}

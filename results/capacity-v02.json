@@ -1,0 +1,567 @@
+{
+  "version": "0.2.0",
+  "profile_order": [
+    "biological",
+    "virtual",
+    "mechanical",
+    "bio_embodied",
+    "hybrid"
+  ],
+  "budget": {
+    "power_w": 240000000,
+    "material_kg": 20000000,
+    "memory_bytes": 100000000000000000,
+    "compute_ops_s": 200000000000000000000,
+    "heat_w": 20668514.55056985,
+    "maintenance_kg_s": 1,
+    "bio_support_slots": 60000
+  },
+  "fixed_reserves_including_archive": {
+    "power_w": 3000000,
+    "material_kg": 600000,
+    "memory_bytes": 8000000000000000,
+    "compute_ops_s": 600000000000000000,
+    "heat_w": 3000000,
+    "maintenance_kg_s": 0.05,
+    "bio_support_slots": 250
+  },
+  "archive_bytes": 2000000000000000,
+  "scenarios": {
+    "balanced": {
+      "feasible": true,
+      "scale": 20430.10752688172,
+      "supported_floor": 20430,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "residual": {
+        "power_w": 237000000,
+        "material_kg": 19400000,
+        "memory_bytes": 92000000000000000,
+        "compute_ops_s": 199400000000000000000,
+        "heat_w": 17668514.55056985,
+        "maintenance_kg_s": 0.95,
+        "bio_support_slots": 59750
+      },
+      "ceilings": {
+        "power_w": 275581.3953488372,
+        "material_kg": 70673.95264116576,
+        "memory_bytes": 112875.12575761294,
+        "compute_ops_s": 128645.1114922149,
+        "heat_w": 20544.784361127735,
+        "maintenance_kg_s": 20430.10752688172,
+        "bio_support_slots": 108636.36363636363
+      },
+      "per_entity": {
+        "power_w": 860.0,
+        "material_kg": 274.5,
+        "memory_bytes": 815060000000.0,
+        "compute_ops_s": 1550000600000000.0,
+        "heat_w": 860.0,
+        "maintenance_kg_s": 4.65e-05,
+        "bio_support_slots": 0.55
+      },
+      "weights": {
+        "biological": 0.3,
+        "virtual": 0.25,
+        "mechanical": 0.2,
+        "bio_embodied": 0.1,
+        "hybrid": 0.15
+      },
+      "power_only_scale": 275581.3953488372,
+      "used_at_joint_limit": {
+        "power_w": 20569892.47311828,
+        "material_kg": 6208064.516129032,
+        "memory_bytes": 2.4651763440860216e+16,
+        "compute_ops_s": 3.226667892473118e+19,
+        "heat_w": 20569892.47311828,
+        "maintenance_kg_s": 0.9999999999999999,
+        "bio_support_slots": 11486.559139784946
+      }
+    },
+    "virtual_heavy": {
+      "feasible": true,
+      "scale": 28659.390998491242,
+      "supported_floor": 28659,
+      "limiting": [
+        "heat_w"
+      ],
+      "residual": {
+        "power_w": 237000000,
+        "material_kg": 19400000,
+        "memory_bytes": 92000000000000000,
+        "compute_ops_s": 199400000000000000000,
+        "heat_w": 17668514.55056985,
+        "maintenance_kg_s": 0.95,
+        "bio_support_slots": 59750
+      },
+      "ceilings": {
+        "power_w": 384428.2238442822,
+        "material_kg": 197757.39041794086,
+        "memory_bytes": 53895.40775976708,
+        "compute_ops_s": 58837.4134305868,
+        "heat_w": 28659.390998491242,
+        "maintenance_kg_s": 48593.35038363171,
+        "bio_support_slots": 459615.3846153846
+      },
+      "per_entity": {
+        "power_w": 616.5,
+        "material_kg": 98.10000000000001,
+        "memory_bytes": 1707010000000.0,
+        "compute_ops_s": 3389000100000000.0,
+        "heat_w": 616.5,
+        "maintenance_kg_s": 1.955e-05,
+        "bio_support_slots": 0.13
+      },
+      "weights": {
+        "biological": 0.05,
+        "virtual": 0.8,
+        "mechanical": 0.07,
+        "bio_embodied": 0.03,
+        "hybrid": 0.05
+      },
+      "power_only_scale": 384428.2238442822,
+      "used_at_joint_limit": {
+        "power_w": 20668514.55056985,
+        "material_kg": 3411486.256951991,
+        "memory_bytes": 5.6921867028334536e+16,
+        "compute_ops_s": 9.772667895982593e+19,
+        "heat_w": 20668514.55056985,
+        "maintenance_kg_s": 0.6102910940205039,
+        "bio_support_slots": 3975.7208298038618
+      }
+    },
+    "body_heavy": {
+      "feasible": true,
+      "scale": 17757.00934579439,
+      "supported_floor": 17757,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "residual": {
+        "power_w": 237000000,
+        "material_kg": 19400000,
+        "memory_bytes": 92000000000000000,
+        "compute_ops_s": 199400000000000000000,
+        "heat_w": 17668514.55056985,
+        "maintenance_kg_s": 0.95,
+        "bio_support_slots": 59750
+      },
+      "ceilings": {
+        "power_w": 260439.56043956045,
+        "material_kg": 59784.28351309707,
+        "memory_bytes": 180363.8644918444,
+        "compute_ops_s": 215567.38113091362,
+        "heat_w": 19415.950055571266,
+        "maintenance_kg_s": 17757.00934579439,
+        "bio_support_slots": 91923.07692307692
+      },
+      "per_entity": {
+        "power_w": 910.0,
+        "material_kg": 324.5,
+        "memory_bytes": 510080000000.0,
+        "compute_ops_s": 925000800000000.0,
+        "heat_w": 910.0,
+        "maintenance_kg_s": 5.35e-05,
+        "bio_support_slots": 0.65
+      },
+      "weights": {
+        "biological": 0.4,
+        "virtual": 0.05,
+        "mechanical": 0.3,
+        "bio_embodied": 0.15,
+        "hybrid": 0.1
+      },
+      "power_only_scale": 260439.56043956045,
+      "used_at_joint_limit": {
+        "power_w": 19158878.504672896,
+        "material_kg": 6362149.53271028,
+        "memory_bytes": 1.7057495327102804e+16,
+        "compute_ops_s": 1.702524785046729e+19,
+        "heat_w": 19158878.504672896,
+        "maintenance_kg_s": 1.0,
+        "bio_support_slots": 11792.056074766355
+      }
+    }
+  },
+  "sensitivity_balanced": [
+    {
+      "resource": "power_w",
+      "factor": 0.5,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "power_w",
+      "factor": 0.75,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "power_w",
+      "factor": 1,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "power_w",
+      "factor": 1.5,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "power_w",
+      "factor": 2,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "power_w",
+      "factor": 4,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "material_kg",
+      "factor": 0.5,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "material_kg",
+      "factor": 0.75,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "material_kg",
+      "factor": 1,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "material_kg",
+      "factor": 1.5,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "material_kg",
+      "factor": 2,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "material_kg",
+      "factor": 4,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "memory_bytes",
+      "factor": 0.5,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "memory_bytes",
+      "factor": 0.75,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "memory_bytes",
+      "factor": 1,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "memory_bytes",
+      "factor": 1.5,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "memory_bytes",
+      "factor": 2,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "memory_bytes",
+      "factor": 4,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "compute_ops_s",
+      "factor": 0.5,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "compute_ops_s",
+      "factor": 0.75,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "compute_ops_s",
+      "factor": 1,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "compute_ops_s",
+      "factor": 1.5,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "compute_ops_s",
+      "factor": 2,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "compute_ops_s",
+      "factor": 4,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "heat_w",
+      "factor": 0.5,
+      "scale": 8528.20613405224,
+      "limiting": [
+        "heat_w"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "heat_w",
+      "factor": 0.75,
+      "scale": 14536.495247589988,
+      "limiting": [
+        "heat_w"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "heat_w",
+      "factor": 1,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "heat_w",
+      "factor": 1.5,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "heat_w",
+      "factor": 2,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "heat_w",
+      "factor": 4,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "maintenance_kg_s",
+      "factor": 0.5,
+      "scale": 9677.41935483871,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "maintenance_kg_s",
+      "factor": 0.75,
+      "scale": 15053.763440860215,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "maintenance_kg_s",
+      "factor": 1,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "maintenance_kg_s",
+      "factor": 1.5,
+      "scale": 20544.784361127735,
+      "limiting": [
+        "heat_w"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "maintenance_kg_s",
+      "factor": 2,
+      "scale": 20544.784361127735,
+      "limiting": [
+        "heat_w"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "maintenance_kg_s",
+      "factor": 4,
+      "scale": 20544.784361127735,
+      "limiting": [
+        "heat_w"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "bio_support_slots",
+      "factor": 0.5,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "bio_support_slots",
+      "factor": 0.75,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "bio_support_slots",
+      "factor": 1,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "bio_support_slots",
+      "factor": 1.5,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "bio_support_slots",
+      "factor": 2,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    },
+    {
+      "resource": "bio_support_slots",
+      "factor": 4,
+      "scale": 20430.10752688172,
+      "limiting": [
+        "maintenance_kg_s"
+      ],
+      "feasible": true
+    }
+  ]
+}
