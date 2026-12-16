@@ -1,0 +1,113 @@
+{
+  "observed_slots": 49869,
+  "unobserved_slots": 2691,
+  "observed_segments": 52,
+  "longest_segment_hours": 2627.0,
+  "negative_signed_heat_samples_used_as_zero_load": 68,
+  "capacities": {
+    "observed_mean": {
+      "removal_mw": 9.091184869685277,
+      "storage_envelope_mwh": 858.6872103393467,
+      "peak_slot": 2692,
+      "instant_overload_slots": 21531,
+      "longest_overload_minutes": 1000,
+      "peak_slot_end": "2023-01-19 16:50"
+    },
+    "observed_p95": {
+      "removal_mw": 14.70269162672998,
+      "storage_envelope_mwh": 59.71035644758682,
+      "peak_slot": 42373,
+      "instant_overload_slots": 2494,
+      "longest_overload_minutes": 230,
+      "peak_slot_end": "2023-10-22 06:20"
+    },
+    "10_mw": {
+      "removal_mw": 10,
+      "storage_envelope_mwh": 519.4000678474373,
+      "peak_slot": 2629,
+      "instant_overload_slots": 16230,
+      "longest_overload_minutes": 860,
+      "peak_slot_end": "2023-01-19 06:20"
+    },
+    "12_mw": {
+      "removal_mw": 12,
+      "storage_envelope_mwh": 182.01788026655703,
+      "peak_slot": 42384,
+      "instant_overload_slots": 7752,
+      "longest_overload_minutes": 410,
+      "peak_slot_end": "2023-10-22 08:10"
+    },
+    "15_mw": {
+      "removal_mw": 15,
+      "storage_envelope_mwh": 55.00297387081149,
+      "peak_slot": 42373,
+      "instant_overload_slots": 2168,
+      "longest_overload_minutes": 230,
+      "peak_slot_end": "2023-10-22 06:20"
+    },
+    "18_mw": {
+      "removal_mw": 18,
+      "storage_envelope_mwh": 14.977085339790358,
+      "peak_slot": 16454,
+      "instant_overload_slots": 704,
+      "longest_overload_minutes": 130,
+      "peak_slot_end": "2023-04-25 06:30"
+    },
+    "20_mw": {
+      "removal_mw": 20,
+      "storage_envelope_mwh": 5.977085339790358,
+      "peak_slot": 16454,
+      "instant_overload_slots": 320,
+      "longest_overload_minutes": 100,
+      "peak_slot_end": "2023-04-25 06:30"
+    },
+    "22_mw": {
+      "removal_mw": 22,
+      "storage_envelope_mwh": 1.9718928345660864,
+      "peak_slot": 42304,
+      "instant_overload_slots": 121,
+      "longest_overload_minutes": 70,
+      "peak_slot_end": "2023-10-21 18:50"
+    }
+  },
+  "inverse_capacity_bounds": [
+    {
+      "storage_mwh": 0,
+      "lower_removal_mw": 26.337334166292354,
+      "upper_removal_mw": 26.33813794247468,
+      "upper_is_feasible": true
+    },
+    {
+      "storage_mwh": 1,
+      "lower_removal_mw": 23.165633350831992,
+      "upper_removal_mw": 23.16643712701432,
+      "upper_is_feasible": true
+    },
+    {
+      "storage_mwh": 5,
+      "lower_removal_mw": 20.216578537876075,
+      "upper_removal_mw": 20.2173823140584,
+      "upper_is_feasible": true
+    },
+    {
+      "storage_mwh": 10,
+      "lower_removal_mw": 19.10575985390085,
+      "upper_removal_mw": 19.106563630083176,
+      "upper_is_feasible": true
+    },
+    {
+      "storage_mwh": 25,
+      "lower_removal_mw": 16.90582444287323,
+      "upper_removal_mw": 16.906628219055555,
+      "upper_is_feasible": true
+    },
+    {
+      "storage_mwh": 50,
+      "lower_removal_mw": 15.315955154231414,
+      "upper_removal_mw": 15.31675893041374,
+      "upper_is_feasible": true
+    }
+  ],
+  "gap_policy": "Never interpolate or propagate storage through missing slots. Each observed segment starts empty.",
+  "limits": "Constant removal, no losses, implementation or availability modeling; lower-bound envelope for this clipped secondary-loop proxy, not hardware sizing or full-year reliability."
+}

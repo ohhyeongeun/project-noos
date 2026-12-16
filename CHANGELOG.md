@@ -23,3 +23,7 @@
 - Reconstruct liquid-cooling heat from observed flow and temperature channels.
 - Report coverage, secondary-loop energy, rare anomalous rows and a held-out baseline.
 - Retain exact-capacity and Lean verification unchanged. External workbook is not bundled.
+
+## 0.2.5 — transient thermal-load benchmark
+- Add observed-segment backlog replay, independent prefix check, and inverse capacity brackets.
+- No changes to missing-data policy, original NOOS capacity inputs, or existing Lean proofs.

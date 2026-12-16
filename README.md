@@ -1,4 +1,4 @@
-# Project NOOS 0.2.4 | Research preview
+# Project NOOS 0.2.5 | Research preview
 
 Conditional carrying capacity of hypothetical embodied and virtual systems.
 This version includes a replicable seven-resource model, not a prediction,
@@ -65,3 +65,8 @@ code, analysis and drafting. This is an early research release. See [licenses](L
 See [gap analysis](benchmarks/FRONTIER_MISSINGNESS.md) for source evidence,
 backtests and a separately labeled short-gap estimate file. Long gaps remain
 missing; the core observed-only Frontier result is unchanged.
+
+### Thermal-load replay
+[Observed-segment replay](benchmarks/FRONTIER_THERMAL_REPLAY.md) estimates the
+ideal storage envelope under a hypothetical constant heat-removal rate. It
+preserves missing intervals and does not size cooling hardware.
