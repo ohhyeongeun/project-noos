@@ -117,8 +117,10 @@ def main():
     a=p.parse_args()
     result=evaluate(load(a.workbook))
     s=json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+"\n"
-    if a.output: a.output.write_text(s,encoding="utf-8")
-    else: print(s,end="")
+    if a.output:
+        a.output.write_text(s, encoding="utf-8")
+    else:
+        print(s, end="")
 
 if __name__=="__main__":
     main()

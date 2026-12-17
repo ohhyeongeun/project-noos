@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use Project NOOS or its benchmarks, please cite it as below. Cite a commit SHA for reproducibility."
+type: software
+title: "Project NOOS: Conditional resource-capacity model and Frontier 2023 cooling benchmark"
+version: "0.2.5"
+date-released: "2026-12-16"
+repository-code: "https://github.com/ohhyeongeun/project-noos"
+license: MIT
+authors:
+  - alias: "ohhyeongeun"
+    orcid: "https://orcid.org/0009-0007-6327-2520"
+preferred-citation:
+  type: unpublished
+  title: "Peak Heat Is Not Enough: A Gap-Aware Thermal Backlog Replay of the Frontier Supercomputer"
+  year: 2026
+  authors:
+    - alias: "ohhyeongeun"
+      orcid: "https://orcid.org/0009-0007-6327-2520"
+  notes: "Project NOOS research manuscript draft (revision 2), 16 December 2026, CC BY 4.0."
+references:
+  - type: article
+    title: "Frontier HPC and Facility Data"
+    doi: "10.1038/s41597-024-03913-w"
+  - type: dataset
+    title: "Frontier HPC and Facility Data (Figshare v4)"
+    doi: "10.6084/m9.figshare.24391240.v4"

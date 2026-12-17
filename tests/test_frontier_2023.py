@@ -1,6 +1,6 @@
 from datetime import datetime
 import unittest
-from benchmarks.frontier_2023 import HEAT_FACTOR, analyze, calc_heat_mw
+from benchmarks.frontier_2023 import analyze, calc_heat_mw
 
 def fixture(t, flow=1000, total=4):
     return (t,25,flow,30,flow,35,flow,30,20,3*flow,0,0,0,3,3.5,.5,total,1)

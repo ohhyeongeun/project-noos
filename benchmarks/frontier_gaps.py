@@ -53,8 +53,10 @@ def backtest(known, n=SLOTS):
         for i in candidates:
             block=range(i-1,i+size+1)
             if not any(j in used for j in block):
-                used.update(block); starts.append(i)
-            if len(starts)==300: break
+                used.update(block)
+                starts.append(i)
+            if len(starts) == 300:
+                break
         if not starts:
             continue
         errors={k:[[],[]] for k in ("linear","previous","same_time_previous_week")}
@@ -78,25 +80,30 @@ def load(path):
     from openpyxl import load_workbook
     dig=hashlib.sha256()
     with path.open("rb") as f:
-        for chunk in iter(lambda:f.read(2**20),b""): dig.update(chunk)
-    if dig.hexdigest()!=SHA: raise ValueError("unexpected workbook SHA-256")
-    w=load_workbook(path,read_only=True,data_only=True,keep_links=False)
+        for chunk in iter(lambda: f.read(2**20), b""):
+            dig.update(chunk)
+    if dig.hexdigest() != SHA:
+        raise ValueError("unexpected workbook SHA-256")
+    w = load_workbook(path, read_only=True, data_only=True, keep_links=False)
     try:
-        it=w["Frontier2023"].iter_rows(max_col=18,values_only=True)
-        if tuple(x.strip() for x in next(it))!=FIELDS: raise ValueError("workbook fields differ")
+        it = w["Frontier2023"].iter_rows(max_col=18, values_only=True)
+        if tuple(x.strip() for x in next(it)) != FIELDS:
+            raise ValueError("workbook fields differ")
         next(it)
-        known={}
+        known = {}
         for a in it:
-            if a[0] is None: continue
-            sec=(a[0]-START).total_seconds()
-            i=round(sec/600)
-            if not 0<=i<SLOTS or abs(sec-600*i)>1 or i in known:
+            if a[0] is None:
+                continue
+            sec = (a[0] - START).total_seconds()
+            i = round(sec / 600)
+            if not 0 <= i < SLOTS or abs(sec - 600 * i) > 1 or i in known:
                 raise ValueError("invalid or duplicate time grid")
-            if not all(is_number(a[j]) for j in (1,2,3,4,5,6,8,16)):
+            if not all(is_number(a[j]) for j in (1, 2, 3, 4, 5, 6, 8, 16)):
                 raise ValueError("missing fields inside an observed timestamp")
-            known[i]=(a[16],calc_heat_mw([(a[j],a[j+1]) for j in (1,3,5)],a[8]))
+            known[i] = (a[16], calc_heat_mw([(a[j], a[j + 1]) for j in (1, 3, 5)], a[8]))
         return known
-    finally: w.close()
+    finally:
+        w.close()
 
 def summarize(known, runs, imputed):
     counts=Counter(length for start,length in runs)
