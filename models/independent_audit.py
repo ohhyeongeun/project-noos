@@ -130,8 +130,10 @@ def main():
     a=p.parse_args()
     result=audit(read_exact(a.config),read_exact(a.baseline))
     s=json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+"\n"
-    if a.output: a.output.write_text(s,encoding="utf-8")
-    else: print(s,end="")
+    if a.output:
+        a.output.write_text(s, encoding="utf-8")
+    else:
+        print(s, end="")
 
 if __name__=="__main__":
     main()

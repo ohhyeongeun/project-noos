@@ -1,7 +1,7 @@
 # Citation
 
 ohhyeongeun (2026). *Project NOOS: Conditional resource-capacity model and
-Frontier 2023 cooling benchmark*, v0.2.4 research preview.
+Frontier 2023 cooling benchmark*, v0.2.5 research preview.
 https://github.com/ohhyeongeun/project-noos
 
 Cite a commit SHA for reproducibility. The repository has no assigned DOI.

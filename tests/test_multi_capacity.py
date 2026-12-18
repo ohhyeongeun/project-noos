@@ -54,7 +54,7 @@ class TestMultiCapacity(unittest.TestCase):
         self.assertEqual(solve(b,z,{"x":(1,R(1,0,0,0,1,0,0))})["limiting"],["power_w","heat_w"])
 
     def test_scenarios_conserve_resources_and_reproduce(self):
-        c=json.loads((ROOT/"scenarios/capacity-v02.json").read_text())
+        c=json.loads((ROOT/"scenarios/capacity-v02.json").read_text(encoding="utf-8"))
         r=evaluate(c)
         self.assertEqual(r,evaluate(copy.deepcopy(c)))
         self.assertEqual(len(r["sensitivity_balanced"]),42)
@@ -67,7 +67,7 @@ class TestMultiCapacity(unittest.TestCase):
         self.assertGreater(len({tuple(s["limiting"]) for s in r["sensitivity_balanced"]}),1)
 
     def test_archive_is_not_an_active_class(self):
-        c=json.loads((ROOT/"scenarios/capacity-v02.json").read_text())
+        c=json.loads((ROOT/"scenarios/capacity-v02.json").read_text(encoding="utf-8"))
         original=evaluate(c)
         c["archival"]["records"]=0
         no_archive=evaluate(c)

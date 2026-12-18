@@ -68,7 +68,9 @@ def analyze(rows):
         observed[t]=(a[14],a[15],a[16],a[13],estimate,book_like,
                      sum(x<0 for x in loop_heat))
     vals=[(t,*a) for t,a in sorted(observed.items()) if a is not None]
-    p=[a[3] for a in vals]; y=[a[4] for a in vals]; q=[a[5] for a in vals]
+    p = [a[3] for a in vals]
+    y = [a[4] for a in vals]
+    q = [a[5] for a in vals]
     train=[a for a in vals if a[0]<dt.datetime(2023,10,1)]
     test=[a for a in vals if a[0]>=dt.datetime(2023,10,1)]
     coeff=math.fsum(a[5] for a in train)/math.fsum(a[3] for a in train)
@@ -113,20 +115,24 @@ def main():
         for chunk in iter(lambda:handle.read(1024*1024),b""):
             digest_obj.update(chunk)
     digest=digest_obj.hexdigest()
-    if digest!=SHA: p.error("workbook SHA-256 does not match the pinned reproduction input")
-    w=load_workbook(a.workbook,read_only=True,data_only=True,keep_links=False)
+    if digest != SHA:
+        p.error("workbook SHA-256 does not match the pinned reproduction input")
+    w = load_workbook(a.workbook, read_only=True, data_only=True, keep_links=False)
     try:
-        data=w["Frontier2023"].iter_rows(max_col=18,values_only=True)
-        header=next(data)
-        if tuple(x.strip() for x in header)!=FIELDS: p.error("Frontier workbook header differs")
+        data = w["Frontier2023"].iter_rows(max_col=18, values_only=True)
+        header = next(data)
+        if tuple(x.strip() for x in header) != FIELDS:
+            p.error("Frontier workbook header differs")
         next(data)
-        output=analyze(data)
+        output = analyze(data)
     finally:
         w.close()
-    output["source"].update({"sha256":digest,"git_blob":GIT_BLOB})
-    s=json.dumps(output,indent=2,ensure_ascii=False,allow_nan=False)+"\n"
-    if a.output: a.output.write_text(s,encoding="utf-8")
-    else: print(s,end="")
+    output["source"].update({"sha256": digest, "git_blob": GIT_BLOB})
+    s = json.dumps(output, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+    if a.output:
+        a.output.write_text(s, encoding="utf-8")
+    else:
+        print(s, end="")
 
 if __name__=="__main__":
     main()

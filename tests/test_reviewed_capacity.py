@@ -1,4 +1,3 @@
-from copy import deepcopy
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -59,8 +58,9 @@ class TestReviewedCapacity(unittest.TestCase):
             for raw,msg in (('{"budget":{},"budget":{}}',"duplicate"),('{"x":NaN}',"non-finite"),
                             ('{"x":1e9999}',"limit")):
                 with self.subTest(msg=msg):
-                    path.write_text(raw)
-                    with self.assertRaisesRegex(ValueError,msg): load_config(path)
+                    path.write_text(raw, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, msg):
+                        load_config(path)
                     cmd=subprocess.run([sys.executable,"-m","models.reviewed_capacity","--config",str(path),
                             "--output",str(result)],cwd=ROOT,capture_output=True,text=True)
                     self.assertEqual(cmd.returncode,2)
@@ -70,19 +70,19 @@ class TestReviewedCapacity(unittest.TestCase):
 
     def test_reproduces_lean_counts_and_sweep_with_original_inputs(self):
         out=evaluate(load_config(CONFIG))
-        old=json.loads((ROOT/"results/independent-audit-v021.json").read_text())
+        old=json.loads((ROOT/"results/independent-audit-v021.json").read_text(encoding="utf-8"))
         for k,r in out["scenarios"].items():
             self.assertEqual(r["exact_mix_max"],old["scenario_checks"][k]["max_integer_total_with_exact_mix"])
             self.assertEqual(r["exact_mix_counts"],old["scenario_checks"][k]["integer_counts"])
             self.assertEqual(r["binding"],old["scenario_checks"][k]["binding"])
-        ref=json.loads((ROOT/"results/capacity-v02.json").read_text())
+        ref=json.loads((ROOT/"results/capacity-v02.json").read_text(encoding="utf-8"))
         self.assertEqual(len(out["sensitivity"]),42)
         for a,b in zip(out["sensitivity"],ref["sensitivity_balanced"],strict=True):
             self.assertEqual((a["resource"],a["binding"]),(b["resource"],b["limiting"]))
             self.assertAlmostEqual(float(Fraction(a["continuous_exact"])),b["scale"],places=7)
 
     def test_joint_25_cases_match_formal_baseline(self):
-        ref=json.loads((ROOT/"results/independent-audit-v021.json").read_text())
+        ref=json.loads((ROOT/"results/independent-audit-v021.json").read_text(encoding="utf-8"))
         self.assertEqual(len(ref["joint_grid_balanced"]),25)
         for row in ref["joint_grid_balanced"]:
             c=load_config(CONFIG)

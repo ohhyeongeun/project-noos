@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-noos"
+version = "0.2.5"
+description = "Conditional resource-capacity model and Frontier 2023 cooling benchmark (research preview)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "ohhyeongeun" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+frontier = [
+  "openpyxl==3.1.5",
+]
+dev = [
+  "ruff>=0.4.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["models*", "benchmarks*", "scenarios*", "results*"]
+
+# Runtime inputs loaded relative to the package root (ROOT in models/*):
+# the default scenario config and the independent-audit baseline. Shipping
+# them at the same relative paths makes a non-editable install work
+# outside a source checkout.
+[tool.setuptools.package-data]
+scenarios = ["capacity-v02.json"]
+results = ["capacity-v02.json"]
+
+[tool.ruff]
+target-version = "py310"
+extend-exclude = ["models/capacity.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
