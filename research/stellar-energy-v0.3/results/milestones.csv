@@ -1,0 +1,4 @@
+scenario,1.000e+16_W,1.000e+20_W,1.000e+24_W,1.148e+24_W,1.148e+25_W,1.148e+26_W
+conservative,2958,3730,4506,4519,not by 5000,not by 5000
+middle,2533,2906,3279,3285,not by 5000,not by 5000
+optimistic,2382,2616,2851,2855,not by 5000,not by 5000

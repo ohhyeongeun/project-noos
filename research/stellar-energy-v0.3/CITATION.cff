@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite this exploratory AI-assisted research package with its version. It is not peer reviewed."
+title: "Hierarchical energy systems and cognitive-resource expansion in advanced civilizations"
+version: 0.3.0
+date-released: 2026-12-19
+authors:
+  - family-names: "ohhyeongeun"
+    affiliation: "Cheongju University"
+type: software
+keywords:
+  - stellar energy
+  - stock-flow model
+  - Lean
+  - resource economics

@@ -1,0 +1,71 @@
+{
+  "constants": {
+    "C": 299792458.0,
+    "L": 3.828e+26,
+    "AU": 149597870700.0,
+    "SIGMA": 5.670374419e-08,
+    "YEAR": 31557600.0,
+    "P0": 3200000000000.0,
+    "Y0": 118000000000000.0,
+    "M0": 106600000000000.0,
+    "MERCURY": 3.301e+23,
+    "ETA": 0.3,
+    "T": 600.0,
+    "EMISSIVITY": 0.9,
+    "MU": 0.012748387187896004,
+    "DT_J_kg": 337592618185238.9
+  },
+  "scenarios": [
+    {
+      "name": "conservative",
+      "g": 0.01,
+      "share": 0.01,
+      "price": 3.0,
+      "throughput_growth": 0.012,
+      "seed_throughput": 100000000.0,
+      "start": 2100,
+      "depreciation": 0.01,
+      "recycle": 0.95,
+      "construction_J_kg": 100000000.0,
+      "build_energy_share": 0.15,
+      "resource_kg": 3.301e+22,
+      "mu": 0.012748387187896004,
+      "gift_year": 3600,
+      "gift_W": 0.0
+    },
+    {
+      "name": "middle",
+      "g": 0.02,
+      "share": 0.03,
+      "price": 1.0,
+      "throughput_growth": 0.025,
+      "seed_throughput": 100000000.0,
+      "start": 2100,
+      "depreciation": 0.01,
+      "recycle": 0.95,
+      "construction_J_kg": 100000000.0,
+      "build_energy_share": 0.15,
+      "resource_kg": 3.301e+22,
+      "mu": 0.012748387187896004,
+      "gift_year": 3600,
+      "gift_W": 0.0
+    },
+    {
+      "name": "optimistic",
+      "g": 0.03,
+      "share": 0.08,
+      "price": 0.1,
+      "throughput_growth": 0.04,
+      "seed_throughput": 100000000.0,
+      "start": 2100,
+      "depreciation": 0.01,
+      "recycle": 0.95,
+      "construction_J_kg": 100000000.0,
+      "build_energy_share": 0.15,
+      "resource_kg": 3.301e+22,
+      "mu": 0.012748387187896004,
+      "gift_year": 3600,
+      "gift_W": 0.0
+    }
+  ]
+}

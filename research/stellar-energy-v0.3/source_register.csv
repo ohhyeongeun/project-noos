@@ -1,0 +1,24 @@
+parameter,value,unit,status,source
+solar_luminosity,3.828e26,W,official reference,https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html
+mercury_mass,3.301e23,kg,official reference,https://www.csa-asc.gc.ca/eng/astronomy/solar-system/mercury.asp
+world_GDP_2025,118350166040000,current USD/year,official reference,https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=1W
+world_GFCF_2024,28605513300000,current USD/year,official reference,https://data.worldbank.org/indicator/NE.GDI.FTOT.CD?locations=1W
+world_electricity_2025,28600,TWh/year,official reference,https://www.iea.org/reports/electricity-mid-year-update-2026/executive-summary
+material_flows_2024,1.066e14,kg/year,UNEP estimate,https://www.unep.org/en/publications/report/global-resources-outlook-2024
+energy_investment_2025,3.3e12,USD/year,IEA projection,https://www.iea.org/reports/world-energy-investment-2025/executive-summary
+world_Y0,1.18e14,2025 USD equivalent/year,rounded modeling anchor,World Bank
+world_P0,3.2e12,W,rounded modeling anchor,IEA
+eta_s,0.30,dimensionless,scenario assumption,not empirical
+eta_f,0.40,dimensionless,scenario assumption,not empirical
+eta_m,0.50,dimensionless,hypothetical scenario assumption,not empirical
+radiator_temperature,600,K,scenario assumption,not empirical
+collector_areal_mass,5,kg/m2,scenario assumption,not empirical
+radiator_areal_mass,1,kg/m2,scenario assumption,not empirical
+build_energy,1e8,J/kg,scenario assumption,not empirical
+annual_depreciation,0.01,per year,scenario assumption,not empirical
+recycle,0.95,dimensionless,scenario assumption,not empirical
+space_industry_seed,1e8,kg/year,scenario assumption,not empirical
+virgin_budget,3.301e22,kg,scenario assumption,not empirical
+initial_capital_ratio,3,year,scenario assumption,not empirical
+total_investment_share,0.25,dimensionless,scenario assumption,not empirical
+capital_depreciation,0.04,per year,scenario assumption,not empirical

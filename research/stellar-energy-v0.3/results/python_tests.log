@@ -1,0 +1,10 @@
+test_cap (test_model.TestModel.test_cap) ... ok
+test_fuel (test_model.TestModel.test_fuel) ... ok
+test_mass_constraint (test_model.TestModel.test_mass_constraint) ... ok
+test_milestone (test_model.TestModel.test_milestone) ... ok
+test_static (test_model.TestModel.test_static) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.070s
+
+OK

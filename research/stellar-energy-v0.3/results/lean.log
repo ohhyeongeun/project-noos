@@ -1,0 +1,11 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Stellar.feasible_le_cap' depends on axioms: [propext]
+'Stellar.cap_mono' depends on axioms: [propext]
+'Stellar.stock_ceiling' depends on axioms: [propext, Quot.sound]
+'Stellar.mass_conservation' depends on axioms: [propext, Quot.sound]
+'Stellar.virgin_budget' depends on axioms: [propext, Quot.sound]
+'Stellar.per_device_energy' depends on axioms: [propext]
+'Stellar.stellar_ceiling' does not depend on any axioms
+'Stellar.solar_one_percent' does not depend on any axioms
+'Stellar.fixed_mass_excludes_three_yottawatt' does not depend on any axioms
+Lean compile exit: 0
