@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec,amsmath,tabularx,hyperref}
+\setmainfont{Noto Serif CJK KR}
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 1pt
+\linespread{1.16}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\abstractname}{초록}
+\renewcommand{\refname}{참고문헌}
+\title{자기홀극 촉매 발전을 가정한 우주 AI 컴퓨팅\\[4pt]\large 이원화 배치의 방열 면적과 정보 소거 한계}
+\author{ohhyeongeun · Project NOOS}
+\date{2026년 12월 18일 · 동료심사 전 연구 초안}
+\begin{document}
+\maketitle
+\begin{abstract}
+바리온의 정지 에너지를 전력으로 바꿀 수 있다고 가정할 때, 연료 절약과 방열판 소형화는 같은 설계를 선택하는가? 복사 평형과 비가역 정보 소거의 비용을 결합해 두 목표를 비교한다. 350 K에서 4.2 K로 낮추면 에너지당 이상적 소거 횟수는 약 83배 늘지만 같은 폐열을 버리는 패널 면적은 약 5,861만 배가 된다. 따라서 심우주 연산의 채택 조건에는 연료와 함께 방열판 질량과 지연 허용치가 들어간다.
+\end{abstract}
+\section{물리적 전제와 연구 범위}
+일부 대통일 모형에서는 자기홀극이 핵자 붕괴를 매개할 수 있다 \cite{mono}. 탐색에서 얻은 유량 상한은 속도, 단면적, 포획 가정에 의존한다. 이를 실제 공급량으로 대입할 수 없다. 자유 양성자의 수명 제약과 자기홀극이 존재할 때의 반응률도 서로 다르다. 이하 계산은 자기홀극 확보와 안정적 전력 생산을 가정한 조건부 비교다.
+\section{발전과 연산의 열수지}
+질량 $m$의 전환 비율을 $f$, 중성미자 등으로 잃는 비율을 $u$, 열전기 변환 효율을 $\eta$라 두면
+\[
+ E_e=mf(1-u)\eta c^2,\qquad P_{\rm hot}=P_e(1/\eta-1).
+\]
+$f=1,u=0,\eta=0.5$이면 1 kg에서 약 $4.494\times10^{16}$ J의 전기를 얻는다. 전기 출력 1 MW를 모두 현장에서 소비하면 발전부와 연산부가 각각 1 MW를 버린다. 자기유체역학(MHD) 발전부의 높은 방열 온도를 칩에 적용할 수 없다. 고온 열원 $T_h$에서 1,500 K로 방열하며 효율 50\%를 내려면 카르노 한계만 고려해도 $T_h\ge3000$ K가 필요하다.
+\section{복사 평형과 면적의 정의}
+패널 온도 $T$, 배경 온도 $T_b=2.725$ K, 방사율 $\epsilon=0.85$, 면당 외부 흡수 열유속 $s$에 대해 양면이 같은 환경을 볼 때
+\[
+ q=\epsilon\sigma(T^4-T_b^4)-s,\qquad A=P/(2q),\quad q>0.
+\]
+$\sigma=5.670374419\times10^{-8}$ (SI), $s=0$인 이상값을 표에 제시한다. 단면 방열이면 면적이 두 배다.
+\begin{center}
+\begin{tabular}{rrr}\hline
+온도 (K)&면당 순열유속 ($\mathrm{W/m^2}$)&1 MW당 평면적 ($\mathrm{m^2}$)\\\hline
+1500&244003&2.049\\
+1200&99944&5.003\\
+350&723.27&691.30\\
+4.2&$1.234\times10^{-5}$&$4.052\times10^{10}$\\\hline
+\end{tabular}
+\end{center}
+4.2 K에서는 면당 약 $12.34\,\mu\mathrm{W/m^2}$의 추가 열유입만으로도 순방열 능력이 사라진다. 차폐막과 발전기 자체의 복사도 포함해야 한다. 표의 온도는 방열면 기준이며 칩과 방열면 사이의 유한한 온도차를 무시했다.
+\section{연료당 정보 소거량}
+등확률 비트 하나의 비가역 소거에는 이상적으로도 $k_BT\ln 2$ 이상의 열이 발생한다 \cite{land}. 위 전기 에너지를 전부 소거에 쓴다면
+\[
+ N_{\rm erase}\le E_e/(k_BT\ln 2).
+\]
+$k_B=1.380649\times10^{-23}$ J/K일 때 350 K와 4.2 K의 한계는 각각 kg당 $1.34\times10^{37}$회와 $1.12\times10^{39}$회다. AQFP 회로의 클록, 메모리, 입출력 비용 및 유효 연산당 소거 비트 수가 없으면 이를 FLOP이나 추론 횟수로 바꿀 수 없다. 가역 연산의 게이트 수에도 이 상한을 직접 적용할 수 없다.
+\section{우주 AI의 이원화 배치}
+저지연 추론은 지구 저궤도를 우선 비교한다. 정지궤도는 고도 35,786 km만 고려해도 지상과 위성 간 왕복에 약 239 ms가 걸린다. 장기 시뮬레이션은 심우주 후보로 둔다. 같은 목표 소거율에서 이상적 필요 전력은 $T$에 비례하므로 저온 패널의 면적 부담은 여전히 약 70만 배다. 예컨대 면밀도 $1\,\mathrm{g/m^2}$만 가정해도 4.2 K에서 1 MW를 버리는 막의 질량은 약 4만 톤이다.
+\section{설계 선택 기준}
+작업별 최대 지연을 먼저 적용한 뒤, 허용되는 배치에 대해 연료비와 패널 운송비, 차폐 및 유지비의 합을 비교한다. 저온화로 절약하는 연료비가 추가 비용을 넘을 때만 저온 배치가 유리하다. 실측 장치 효율과 운송 단가가 없는 현 단계에서 이원화는 검증할 설계 가설이다.
+\section{문명 규모의 위험과 수치 검토}
+원고의 지구 내부 열출력 비교값 47 TW와 개당 발열 $p$를 그대로 가정하면 필요한 수는 $\lceil47\times10^{12}/p\rceil$이다. 개당 질량 $10^{16}\,\mathrm{GeV}/c^2\simeq1.782662\times10^{-11}$ kg을 곱하면 45.3 W에서는 약 18.5 kg, 0.0323 W에서는 약 25.94 t이다. 후자는 원고의 25.9 t와 일치한다. 열원 증가와 표면 열유속 변화 사이에는 지구 내부 열수송 시간이 개입한다. 침강과 쌍소멸의 발생 확률도 이 계산에서 나오지 않는다. 행성 폐열 연구 \cite{heat}를 특정 안전 한도로 해석하려면 기후 피드백과 성장 경로가 더 필요하다.
+\paragraph{재현 범위} Review.lean은 정수로 환산한 복사식, 질량의 정수부, $0.693<\ln2<0.694$를 사용한 소거 한계의 범위와 양면 항등식을 검사한다. 물리 상수와 입력 가정은 외부에서 주어진다.
+\begin{thebibliography}{9}
+\bibitem{mono} Magnetic Monopoles Revisited (2020). \url{https://arxiv.org/abs/2005.05100}
+\bibitem{land} A. Bérut et al. Experimental verification of Landauer's principle linking information and thermodynamics. Nature 483, 187--189 (2012). \url{https://doi.org/10.1038/nature10872}
+\bibitem{heat} A. Balbi and M. Lingam. Waste Heat and Habitability (2024 preprint). \url{https://arxiv.org/abs/2409.06737}
+\end{thebibliography}
+\clearpage
+\appendix
+\section{비교용 원고와 원표}
+이하 자료는 검토 전 가설과 수치를 기록한 것이다. 질량, 방열면 정의 및 연산 단위는 본문의 정정값을 따른다. 원자료의 링크 목록은 생략했다.
+\input{original}
+\end{document}
