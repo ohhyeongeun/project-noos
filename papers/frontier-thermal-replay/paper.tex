@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{gray!8},
+  frame=single,
+  rulecolor=\color{gray!35},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  aboveskip=8pt,
+  belowskip=8pt
+}
+
+\title{\textbf{Peak Heat Is Not Enough:\\A Gap-Aware Thermal Backlog Replay of the Frontier Supercomputer}}
+
+\author{
+  Hyeon-Geun Oh\\
+  \small Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea\\
+  \small ORCID: \href{https://orcid.org/0009-0007-6327-2520}{https://orcid.org/0009-0007-6327-2520}\\
+  \small Project NOOS $\cdot$ Research manuscript draft, revision 2 $\cdot$ Not peer-reviewed
+}
+
+\date{First posted 16 December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+  \small
+  License: \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+  AI assisted drafting, coding and analysis.\\[4pt]
+  \textbf{Keywords:} high-performance computing; liquid cooling; waste heat; thermal buffering; missing data; reproducibility
+\end{center}
+
+\begin{abstract}
+Cooling capacity chosen from a load percentile limits how often that capacity is exceeded, but the percentile does not describe how much heat accumulates during sustained exceedance. We apply a deterministic, ten-minute thermal backlog model to 49,869 retained observations of a reconstructed secondary-loop heat load from the published 2023 Frontier dataset. The replay uses 52 contiguous observed segments and neither imputes nor zero-fills 2,691 missing slots. At a constant removal capacity of 14.703~MW, the observed 95th percentile, the largest ideal backlog was 59.71~MWh and the longest continuous exceedance lasted 230~minutes. At 20~MW these quantities fell to 5.98~MWh and 100~minutes. An ideal 10~MWh buffer gave a numerical bracket of 19.10576--19.10657~MW for the minimum constant removal capacity in this replay. In a separate temporal holdout, capacity fixed at the January--September p95 (14.859~MW) yielded 57.24~MWh in actual fourth-quarter order, versus 2.75~MWh median across 999 within-month permutations of the same readings. These estimates characterize observed thermal stress under an optimistic segment initialization and an idealized heat balance. They do not establish annual reliability, installed hardware requirements or the performance of a heat recovery system.
+\end{abstract}
+
+\section{Introduction}
+
+Liquid-cooled high-performance computing (HPC) systems provide a time-varying source of low-grade heat. The Frontier data descriptor documents the facility's cooling topology and provides time-resolved measurements that support waste-heat studies~\citep{sun2024frontier,grant2024frontier}. A capacity selected using a marginal load summary, such as the mean or 95th percentile, does not tell an operator how long excess heat persists. The same readings arranged in a different order have the same percentile, yet can generate a different accumulated backlog.
+
+This study estimates how much load would exceed a hypothetical constant removal capacity when heat may carry over between successive time bins. The contribution is a reproducible application to a public Frontier trace, an explicit treatment of gaps, and a capacity--buffer trade-off computed only over the observed segments. The positive-part recurrence is a standard queueing construction~\citep{lindley1952queues}; the contribution is not a new queueing theorem.
+
+\section{Data and Measurement Boundary}
+
+The source is the 2023 Frontier workbook described by \citet{sun2024frontier} and archived by \citet{grant2024frontier}. We used a pinned public mirror of the workbook. The analyzed copy has SHA-256 checksum
+\begin{center}
+  \texttt{\small 56a48dd66382896890dfc2e4940ec90f894bb85795ee8e85ea2708dda05796bf}.
+\end{center}
+The analyzed file's MD5 checksum (\texttt{f1832f7215e529f12f38d4087620d6e2}) matches the checksum published by the \href{https://api.figshare.com/v2/articles/24391240/versions/4}{Figshare v4 API}; the canonical file was not separately downloaded for bytewise comparison. Code and file provenance are fixed by the repository commit cited in~\citep{ohhyeongeun2026noos}; the input workbook is not redistributed with the code.
+
+The load proxy is the sum of signed heat-transfer rates reconstructed for three secondary cooling subloops from flow and supply--return temperature differences. For this replay only, 68 negative net samples are set to zero. The signed observational balance is unchanged. The resulting series is a proxy for the monitored cooling boundary, not total facility electricity, all heat generated, or heat recoverable at a useful temperature.
+
+The ten-minute grid has 52,560 slots. Of these, 49,869 are observed and 2,691 (5.12\%, or 448.5~hours) are missing, yielding 52 uninterrupted segments. The source describes maintenance and outages as causes of missing data at the dataset level; it does not assign a cause to each gap. The main replay does not assume missingness is random and does not reconstruct loads across gaps. This separates evidence from assumptions about unobserved operation.
+
+\section{Model and Verification}
+
+Let $q_t \ge 0$ denote the load in MW in ten-minute bin $t$, $C \ge 0$ the constant removal capacity in MW, and $\Delta = 1/6$~hour. Each segment starts with empty ideal storage. Its end-of-bin backlog is
+\begin{equation}
+  E_0 = 0, \qquad E_t = \max\bigl(0,\, E_{t-1} + \Delta(q_t - C)\bigr).
+\end{equation}
+Unused removal capacity is discarded when no backlog remains. There is no limit on how quickly the ideal buffer can accept heat, other than the modeled input, and no storage losses. Each observed bin represents an interval average in the model; it does not resolve shorter spikes.
+
+For $S_0 = 0$ and $S_t = \Delta \sum_{i=1}^{t}(q_i - C)$, induction gives
+\begin{equation}
+  E_t = S_t - \min_{0 \le j \le t} S_j.
+\end{equation}
+The induction step takes the maximum of zero and $S_t$ minus the previous prefix minimum; this is equivalent to including $S_t$ itself in that minimum. Thus the peak backlog equals the maximum positive cumulative excess over any contiguous interval within an observed segment. Increasing $C$ reduces each nonempty interval sum, so the maximum is nonincreasing. This permits bisection for the minimum $C$ that keeps the peak at or below a given ideal storage ceiling; the reported upper endpoint is feasible in the replay.
+
+The implementation cross-checks each reported capacity against an independent prefix-minimum calculation and checks both formulations against exhaustive interval enumeration on small synthetic traces~\citep{ohhyeongeun2026noos}. The published code archive passed 35 software tests in a prior verification. These tests check implementation, not the physical validity of the idealized model. Continuous exceedance means consecutive bins with $q_t > C$; it does not include subsequent time spent clearing accumulated heat at $q_t \le C$.
+
+\subsection{Chronological Split and Ordering Comparison}
+
+The descriptive full-year replay above uses a full-year percentile. For the separate comparison, we fixed the constant removal capacity at the inclusive 95th percentile of the clipped reconstructed load from January through September 2023 (36,621 observed bins; 2,691 missing). We evaluated only the subsequent October--December window (13,248 bins; one uninterrupted observed segment in this workbook), starting with zero backlog at the split. No fourth-quarter measurement was used to choose the comparison capacity.
+
+We compared the observed order against 999 seeded permutations that shuffle the values within each observed segment. A second scheme uses 999 separate permutations that shuffle within each segment--calendar-month intersection, preserving month-specific load distributions. In both schemes timestamps, gaps, and the multiset of loads within each stratum are fixed; permutation strata do not reset the queue at month boundaries. Both schemes preserve the holdout mean, 95th percentile, and count of bins above the fixed capacity. The holdout has no gaps, so the empirical comparison does not test how a real outage affects backlog. Permutations represent a hypothetical loss of short-term ordering, not realizable cooling schedules.
+
+\section{Results}
+
+Table~\ref{tab:capacity-backlog} reports the maximum ideal backlog and longest continuous exceedance across the 52 observed segments for selected constant removal capacities.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Constant removal capacity, maximum ideal backlog, and longest continuous exceedance across observed segments.}
+  \label{tab:capacity-backlog}
+  \begin{tabular}{lrr}
+    \toprule
+    Constant removal capacity & Maximum ideal backlog & Longest continuous exceedance \\
+    \midrule
+    9.091~MW (observed mean) & 858.69~MWh & 16~h 40~min \\
+    14.703~MW (observed p95) & 59.71~MWh  & 3~h 50~min \\
+    15~MW                    & 55.00~MWh  & 3~h 50~min \\
+    18~MW                    & 14.98~MWh  & 2~h 10~min \\
+    20~MW                    & 5.98~MWh   & 1~h 40~min \\
+    22~MW                    & 1.97~MWh   & 1~h 10~min \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The backlog at 20~MW was roughly one tenth of that at the observed p95. In the zero-buffer case, the capacity must match the largest observed bin, approximately 26.338~MW. For a 10~MWh ideal buffer, the inverse calculation gives the bracket 19.10576--19.10657~MW. This bracket describes numerical resolution of the inverse calculation, not sensor precision or a confidence interval. None of these results extrapolate beyond the retained trace.
+
+\subsection{Same Loads, Different Order}
+
+The January--September threshold was \textbf{14.859~MW}; the fourth-quarter load's own p95 was 14.037~MW. At the training threshold, 480 of 13,248 holdout bins (3.62\%) exceeded capacity in the observed and every shuffled series. Table~\ref{tab:holdout-order} summarizes the chronological holdout replay against both permutation reference distributions.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Fourth-quarter chronological replay versus permutation reference distributions. Values for each permutation scheme are based on 999 draws. Bracketed values are the 5th and 95th percentiles of the simulated metric, not confidence intervals.}
+  \label{tab:holdout-order}
+  \begin{tabular}{lrr}
+    \toprule
+    Holdout order & \shortstack[r]{Peak backlog, MWh:\\median [p05, p95]} & \shortstack[r]{Longest exceedance, min:\\median [p05, p95]} \\
+    \midrule
+    Actual chronology                & 57.24              & 230 \\
+    Shuffle within segment           & 2.26 [1.91, 3.04]  & 20 [20, 30] \\
+    Shuffle within segment and month & 2.75 [2.19, 3.64]  & 30 [30, 40] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Even the largest month-stratified shuffled peak was only 5.47~MWh (and the longest shuffled exceedance was 70~minutes); none of the 999 realizations in either scheme reached the observed peak or streak. The actual peak was about 20.8 times the month-stratified shuffle median. These are descriptive comparisons against an artificial ordering reference, not a preregistered hypothesis test, a causal estimate or a future failure probability.
+
+\section{Discussion and Limitations}
+
+The relevant quantity for temporary buffering is cumulative excess energy. For example, a constant excess of 2~MW over three hours causes 6~MWh of accumulation if the buffer starts empty. Six isolated one-hour events of 1~MW each could instead require just 1~MWh if the buffer fully drains between events. Both deliver the same total excess energy, but the needed buffer in the model depends on when that excess arrives and how much removal capacity is available between events.
+
+Resetting to zero after a gap makes the result optimistic: for the same observed loads and removal rule, starting a segment with a nonnegative backlog can only increase or preserve its trajectory relative to an empty start. The reported peak is therefore a lower bound on the peak at observed times under that same model if real initial backlogs are positive. It is not a bound on the real facility's temperature, heat recovery, or annual reliability. Missing slots and within-bin peaks can change any full-year result. No absolute error or safety margin follows from the observed percentiles.
+
+An operational design would also need measured temperatures, hydraulic and heat exchanger constraints, realistic buffer charge and discharge limits, temperature-dependent recovery, parasitic power, failure scenarios, and independent validation. The study uses one site and year, does not model a specific cooler or heat store, and does not infer capacity for other facilities. The ordering comparison is retrospective and from the same site and year. Its quarter was selected after the full-year data were available. Month-stratified permutations still erase hourly and daily structure and depend on exchangeability only as a hypothetical reference, not as a claim about physical load. A next analysis should report bounded gap scenarios and evaluate selected capacities on a separate site or year.
+
+\section{Conclusion}
+
+For the observed Frontier trace, a 95th-percentile constant removal capacity left a 59.71~MWh modeled thermal backlog. Tracking the chronological load, including the duration and clustering of exceedances, reveals stress that a percentile alone cannot quantify. In a same-site temporal holdout, keeping the marginal load distribution fixed while scrambling order substantially reduced the peak in this model. The reproducible balance is useful for screening candidate capacity--buffer combinations before a more detailed engineering evaluation.
+
+\section*{Reproducibility}
+
+Run the following commands from the pinned repository with the documented input workbook and Python dependencies:
+\begin{lstlisting}[language=sh]
+python -m benchmarks.frontier_thermal_replay /path/to/pinned-frontier.xlsx --output results/frontier-thermal-replay.json
+python -m benchmarks.frontier_order_experiment /path/to/pinned-frontier.xlsx --output results/frontier-order-experiment.json
+python -m unittest discover -s tests -v
+\end{lstlisting}
+The checksum-matched copy was used to produce both tables. See \href{https://github.com/ohhyeongeun/project-noos/blob/main/results/frontier-order-experiment.json}{the comparison output} for seeds, counts, distributions and all simulated metrics. The \href{https://github.com/ohhyeongeun/project-noos/blob/34a803956f2f5700df3d389fa01ac31c20206470/papers/frontier-thermal-replay-en.md}{first manuscript revision} remains available. The thermal replay is not Lean-verified.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
