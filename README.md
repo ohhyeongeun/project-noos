@@ -5,7 +5,18 @@ This version includes a replicable seven-resource model, not a prediction,
 a measurement of digital consciousness, or peer-reviewed research.
 
 ## Reproduce (Python 3.10+, standard library only)
-From this directory:
+Quick check, from this directory:
+
+```shell
+python verify.py
+```
+
+This runs the Python unit tests and compares the three bundled model outputs
+against their checked-in JSON snapshots without modifying result files or downloading data.
+Lean proofs and the empirical Frontier benchmark are separate checks. Use
+`py -3 verify.py` on Windows if needed.
+
+To run the historical steps separately:
 ```shell
 python -m unittest discover -s tests -v
 python -m models.capacity
