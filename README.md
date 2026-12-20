@@ -1,3 +1,5 @@
+[한국어](README.md) | [English](README.en.md)
+
 # Project NOOS 0.2.5 | Research preview
 
 Conditional carrying capacity of hypothetical embodied and virtual systems.
@@ -48,7 +50,7 @@ Re-run the independent audit (do not use Python's -O flag):
 python -m models.independent_audit --output results/reproduced-audit.json
 ```
 
-Compare with `results/independent-audit-v021.json`. This package runs 16 tests.
+Compare with `results/independent-audit-v021.json`. The current test suite runs 45 automated tests (including end-to-end JSON and Lean certificate reproducibility checks).
 
 ## Formal supplement (Lean 4.19.0)
 The original v0.2 inputs and both numerical outputs are unchanged. See

@@ -7,8 +7,8 @@ import generate_certificates as base
 
 c, keys, budget, reserve = base.c, base.keys, base.budget, base.reserve
 here = base.ROOT
-original = json.loads((here/"results/capacity-v02.json").read_text(),parse_float=F)
-audit = json.loads((here/"results/independent-audit-v021.json").read_text(),parse_float=F)
+original = json.loads((here/"results/capacity-v02.json").read_text(encoding="utf-8"),parse_float=F)
+audit = json.loads((here/"results/independent-audit-v021.json").read_text(encoding="utf-8"),parse_float=F)
 weights = c["scenarios"]["balanced"]
 d = {k: sum(F(c["profiles"][p][k])*q for p,q in weights.items()) for k in keys}
 print("import CapacityCore\n\nnamespace Noos\n")

@@ -10,9 +10,14 @@ from pathlib import Path
 from random import Random
 from statistics import fmean, quantiles
 
-from .frontier_gaps import SLOTS, START, STEP, load
-from .frontier_2023 import SHA
-from .frontier_thermal_replay import contiguous_runs, independent_envelope, replay
+if __package__:
+    from .frontier_2023 import SHA
+    from .frontier_gaps import SLOTS, START, STEP, load
+    from .frontier_thermal_replay import contiguous_runs, independent_envelope, replay
+else:
+    from frontier_2023 import SHA
+    from frontier_gaps import SLOTS, START, STEP, load
+    from frontier_thermal_replay import contiguous_runs, independent_envelope, replay
 
 SPLIT = (datetime(2023, 10, 1) - START) // STEP
 SEED = 20261216

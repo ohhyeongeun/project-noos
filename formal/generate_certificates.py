@@ -9,8 +9,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-c = json.loads((ROOT / "scenarios/capacity-v02.json").read_text(), parse_float=F)
-report = json.loads((ROOT / "results/independent-audit-v021.json").read_text())
+c = json.loads((ROOT / "scenarios/capacity-v02.json").read_text(encoding="utf-8"), parse_float=F)
+report = json.loads((ROOT / "results/independent-audit-v021.json").read_text(encoding="utf-8"))
 keys = ("power_w", "material_kg", "memory_bytes", "compute_ops_s",
         "heat_w", "maintenance_kg_s", "bio_support_slots")
 rad = c["radiator"]

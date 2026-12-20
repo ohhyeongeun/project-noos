@@ -35,6 +35,9 @@ class ThermalReplayTests(unittest.TestCase):
             self.assertAlmostEqual(independent_envelope(rs,c),expected)
 
     def test_invalid_inputs(self):
-        with self.assertRaises(ValueError): list(contiguous_runs({0:float("inf")}))
-        with self.assertRaises(ValueError): replay([],float("nan"))
-        with self.assertRaises(ValueError): min_removal([],5)
+        with self.assertRaises(ValueError):
+            list(contiguous_runs({0: float("inf")}))
+        with self.assertRaises(ValueError):
+            replay([], float("nan"))
+        with self.assertRaises(ValueError):
+            min_removal([], 5)
