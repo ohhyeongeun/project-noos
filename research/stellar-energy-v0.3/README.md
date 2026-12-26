@@ -19,8 +19,9 @@ no personal details or private conversation text are reproduced.
 
 ## Read the work
 
-- [Korean paper (main manuscript)](manuscript/paper.md)
-- [English companion paper](manuscript/english_working_note.md)
+- [Korean paper (main manuscript)](manuscript/paper.md) · [LaTeX](manuscript/paper.tex) · [PDF](manuscript/paper.pdf)
+- [English paper](manuscript/paper.en.md) · [LaTeX](manuscript/paper.en.tex) · [PDF](manuscript/paper.en.pdf) · [English working note](manuscript/english_working_note.md)
+- [Simplified Chinese paper](manuscript/paper.zh-CN.md) · [LaTeX](manuscript/paper.zh-CN.tex) · [PDF](manuscript/paper.zh-CN.pdf)
 - [References](manuscript/references.bib)
 - [Parameter provenance](source_register.csv)
 - [Scenario results for 3600](results/summary_3600.csv)
