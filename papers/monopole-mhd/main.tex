@@ -15,6 +15,8 @@
 \maketitle
 \begin{abstract}
 바리온의 정지 에너지를 전력으로 바꿀 수 있다고 가정할 때, 연료 절약과 방열판 소형화는 같은 설계를 선택하는가? 복사 평형과 비가역 정보 소거의 비용을 결합해 두 목표를 비교한다. 350 K에서 4.2 K로 낮추면 에너지당 이상적 소거 횟수는 약 83배 늘지만 같은 폐열을 버리는 패널 면적은 약 5,861만 배가 된다. 따라서 심우주 연산의 채택 조건에는 연료와 함께 방열판 질량과 지연 허용치가 들어간다.
+
+\medskip\noindent\textbf{주제어:} 자기홀극, 양성자 붕괴 촉매, 란다우어 한계, 복사 방열, 우주 데이터센터
 \end{abstract}
 \section{물리적 전제와 연구 범위}
 일부 대통일 모형에서는 자기홀극이 핵자 붕괴를 매개할 수 있다 \cite{mono}. 탐색에서 얻은 유량 상한은 속도, 단면적, 포획 가정에 의존한다. 이를 실제 공급량으로 대입할 수 없다. 자유 양성자의 수명 제약과 자기홀극이 존재할 때의 반응률도 서로 다르다. 이하 계산은 자기홀극 확보와 안정적 전력 생산을 가정한 조건부 비교다.
@@ -31,6 +33,7 @@ $f=1,u=0,\eta=0.5$이면 1 kg에서 약 $4.494\times10^{16}$ J의 전기를 얻�
 \]
 $\sigma=5.670374419\times10^{-8}$ (SI), $s=0$인 이상값을 표에 제시한다. 단면 방열이면 면적이 두 배다.
 \begin{center}
+{\small \textbf{표 1.} 방열 온도별 순열유속과 1 MW당 평면적. 자료: 필자 계산.}\\[3pt]
 \begin{tabular}{rrr}\hline
 온도 (K)&면당 순열유속 ($\mathrm{W/m^2}$)&1 MW당 평면적 ($\mathrm{m^2}$)\\\hline
 1500&244003&2.049\\
@@ -53,10 +56,15 @@ $k_B=1.380649\times10^{-23}$ J/K일 때 350 K와 4.2 K의 한계는 각각 kg당
 \section{문명 규모의 위험과 수치 검토}
 원고의 지구 내부 열출력 비교값 47 TW와 개당 발열 $p$를 그대로 가정하면 필요한 수는 $\lceil47\times10^{12}/p\rceil$이다. 개당 질량 $10^{16}\,\mathrm{GeV}/c^2\simeq1.782662\times10^{-11}$ kg을 곱하면 45.3 W에서는 약 18.5 kg, 0.0323 W에서는 약 25.94 t이다. 후자는 원고의 25.9 t와 일치한다. 열원 증가와 표면 열유속 변화 사이에는 지구 내부 열수송 시간이 개입한다. 침강과 쌍소멸의 발생 확률도 이 계산에서 나오지 않는다. 행성 폐열 연구 \cite{heat}를 특정 안전 한도로 해석하려면 기후 피드백과 성장 경로가 더 필요하다.
 \paragraph{재현 범위} Review.lean은 정수로 환산한 복사식, 질량의 정수부, $0.693<\ln2<0.694$를 사용한 소거 한계의 범위와 양면 항등식을 검사한다. 물리 상수와 입력 가정은 외부에서 주어진다.
+\section{결론}
+연료 절약과 방열판 소형화는 서로 다른 설계를 고른다. 350 K에서 4.2 K로 낮추면 에너지당 이상적 소거 횟수는 약 83배 늘지만, 같은 폐열을 버리는 면적은 약 5,861만 배가 된다. 이 비교는 자기홀극 확보와 안정적 발전을 가정한 조건부 계산이며, 실측 장치 효율과 운송 단가가 있어야 배치를 정할 수 있다.
+
+\paragraph{AI 활용 고지} 원고 작성과 코드, 분석에 AI의 도움을 받았다. 2026년 12월 26일 개정에서는 Claude(Anthropic)를 사용해 서지를 확인하고 주제어, 표 제목, 결론의 초안을 작성하였다.
+
 \begin{thebibliography}{9}
-\bibitem{mono} Magnetic Monopoles Revisited (2020). \url{https://arxiv.org/abs/2005.05100}
+\bibitem{mono} N. E. Mavromatos and V. A. Mitsou. Magnetic monopoles revisited: Models and searches at colliders and in the Cosmos. International Journal of Modern Physics A (2020). \url{https://doi.org/10.1142/S0217751X20300124}
 \bibitem{land} A. Bérut et al. Experimental verification of Landauer's principle linking information and thermodynamics. Nature 483, 187--189 (2012). \url{https://doi.org/10.1038/nature10872}
-\bibitem{heat} A. Balbi and M. Lingam. Waste Heat and Habitability (2024 preprint). \url{https://arxiv.org/abs/2409.06737}
+\bibitem{heat} A. Balbi and M. Lingam. Waste Heat and Habitability: Constraints from Technological Energy Consumption. Astrobiology (2025). \url{https://doi.org/10.1089/ast.2024.0082}
 \end{thebibliography}
 \clearpage
 \appendix

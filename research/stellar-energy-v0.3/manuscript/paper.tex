@@ -29,6 +29,7 @@
 \usepackage{array}
 \usepackage{longtable}
 \usepackage{tabularx}
+\usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{caption}
@@ -62,14 +63,14 @@
 
 \section*{초록}
 
-에너지 생산량만으로 초고도 문명의 성장 가능성을 평가할 경우 물질 조달, 폐열, 설비 대체, 생산능력과 자본 배분의 상호작용을 과소평가할 수 있다. 본 연구는 소규모 D-T 핵융합, 도심용 가설적 자기홀극 촉매 물질변환, 항성계 광압 교통망용 태양광 발전이라는 다층적 세계관을 조건부 수리 모형으로 변환한다. 1 AU에서 태양광 수집 효율 30\%, 유효 방열 온도 600 K, 수집기 5 kg/m\textsuperscript{2} 및 방열기 1 kg/m\textsuperscript{2}를 가정하면 유효 출력 $10^{24}$ W의 태양광 설비에는 약 $1.275\times10^{22}$ kg의 설비가 필요하다. 현 전력 소비 기준 연평균 약 1.70\%의 출력 증가가 1574년간 유지되어야 한다. 2100년부터 우주공업이 시작된다는 가정 아래 자본·산업 생산량·건설 에너지·비재생 물질·항성광 제약을 결합한 연 단위 모형을 구현하였다. 보수·중간·낙관 시나리오의 3600년 말 유효 태양광 출력은 각각 $2.13\times10^{19}$, $2.20\times10^{24}$, $1.78\times10^{24}$ W이다. 낙관 시나리오에서 더 빠른 확장은 유한 물질 예산과 누적 대체 손실로 인해 장기 출력의 우위를 보장하지 않는다. Lean 4로 자원 보존, 제약의 교집합, 상한 및 단조성의 추상 정리를 실제 컴파일했으며, 별도의 Python 수치 테스트를 수행했다. 연구 결과는 물리·경제 모형에 대한 조건부 규모 추정이지, 미실증 기술 또는 미래 연대의 실현 가능성 증명이 아니다.
+에너지 생산량만으로 초고도 문명의 성장 가능성을 평가할 경우 물질 조달, 폐열, 설비 대체, 생산능력과 자본 배분의 상호작용을 과소평가할 수 있다. 본 연구는 소규모 D-T 핵융합, 도심용 가설적 자기홀극 촉매 물질변환, 항성계 광압 교통망용 태양광 발전이라는 다층적 세계관을 조건부 수리 모형으로 변환한다. 1 AU에서 태양광 수집 효율 30\%, 유효 방열 온도 600 K, 수집기 5 kg/m² 및 방열기 1 kg/m²를 가정하면 유효 출력 $10^{24}$ W의 태양광 설비에는 약 $1.275\times10^{22}$ kg의 설비가 필요하다. 현 전력 소비 기준 연평균 약 1.70\%의 출력 증가가 1574년간 유지되어야 한다. 2100년부터 우주공업이 시작된다는 가정 아래 자본·산업 생산량·건설 에너지·비재생 물질·항성광 제약을 결합한 연 단위 모형을 구현하였다. 보수·중간·낙관 시나리오의 3600년 말 유효 태양광 출력은 각각 $2.13\times10^{19}$, $2.20\times10^{24}$, $1.78\times10^{24}$ W이다. 낙관 시나리오에서 더 빠른 확장은 유한 물질 예산과 누적 대체 손실로 인해 장기 출력의 우위를 보장하지 않는다. Lean 4로 자원 보존, 제약의 교집합, 상한 및 단조성의 추상 정리를 실제 컴파일했으며, 별도의 Python 수치 테스트를 수행했다. 연구 결과는 물리·경제 모형에 대한 조건부 규모 추정이지, 미실증 기술 또는 미래 연대의 실현 가능성 증명이 아니다.
 
 \textbf{주제어:} 항성계 공업, 다이슨 스웜, 핵융합, 자기홀극, 광압 추진, 인지 자원, 자본 축적, 형식 검증
 
 \section*{Abstract}
 
 \textbf{Hierarchical energy systems and cognitive-resource expansion in advanced civilizations: a conditional stock-flow analysis with Lean verification.}
-We model a speculative civilization combining distributed D--T fusion, hypothetical monopole-catalyzed matter conversion, and stellar solar power for photon-propelled transport. Our quantitative case focuses on solar infrastructure because monopole catalysis and whole-brain emulation have not been demonstrated. With a 30\% net conversion efficiency at 1 AU, effective radiators at 600 K, and assumed areal masses of 5 and 1 kg/m\textsuperscript{2} for collectors and radiators, respectively, $10^{24}$ W requires $1.275\times10^{22}$ kg of installed material. The required compound power growth relative to today's roughly 3.2 TW electricity demand is 1.70\% per year through 3600. An annual stock-flow model imposes monetary, throughput, construction-energy, finite virgin-material, and stellar-flux constraints. Three illustrative scenarios yield 3600 solar outputs of $2.13\times10^{19}$, $2.20\times10^{24}$, and $1.78\times10^{24}$ W. Earlier deployment can lower late-horizon capacity because unrecovered retirement losses consume finite material. Lean 4 checks abstract bounds and conservation relations, and executable Python tests check numerical invariants. These conditional results are neither forecasts nor evidence of monopole energy technology or digital consciousness.
+We model a speculative civilization combining distributed D–T fusion, hypothetical monopole-catalyzed matter conversion, and stellar solar power for photon-propelled transport. Our quantitative case focuses on solar infrastructure because monopole catalysis and whole-brain emulation have not been demonstrated. With a 30\% net conversion efficiency at 1 AU, effective radiators at 600 K, and assumed areal masses of 5 and 1 kg/m² for collectors and radiators, respectively, $10^{24}$ W requires $1.275\times10^{22}$ kg of installed material. The required compound power growth relative to today's roughly 3.2 TW electricity demand is 1.70\% per year through 3600. An annual stock-flow model imposes monetary, throughput, construction-energy, finite virgin-material, and stellar-flux constraints. Three illustrative scenarios yield 3600 solar outputs of $2.13\times10^{19}$, $2.20\times10^{24}$, and $1.78\times10^{24}$ W. Earlier deployment can lower late-horizon capacity because unrecovered retirement losses consume finite material. Lean 4 checks abstract bounds and conservation relations, and executable Python tests check numerical invariants. These conditional results are neither forecasts nor evidence of monopole energy technology or digital consciousness.
 
 \textbf{Keywords:} stellar industry; Dyson swarm; energy economics; stock-flow model; resource constraints; formal verification
 
@@ -77,26 +78,29 @@ We model a speculative civilization combining distributed D--T fusion, hypotheti
 
 본 연구의 질문은 세 가지이다. 첫째, 3600년대를 특정 전환 시점으로 설정했을 때 문명이 어느 정도의 출력과 물리 자본을 갖추어야 하는가? 둘째, 설비·원료·전력·금융자본의 제약을 동시에 적용하면 어느 성장 경로가 가능한가? 셋째, 그 에너지로 유지할 수 있는 인지 주체의 조건부 상한은 무엇인가?
 
-원 시나리오의 '선물 기술'은 3600년대에 외생적으로 도입되는 기술로 간주한다. 기술 제공자의 실재, 초광속 통신, 자기홀극의 존재 및 인간 의식의 복제 가능성은 가정으로도 확증하지 않는다. 3600년은 2026년부터 1574년 후이다. 3600년 말 상태를 대표값으로 사용한다.
+원 시나리오의 ‘선물 기술’은 3600년대에 외생적으로 도입되는 기술로 간주한다. 기술 제공자의 실재, 초광속 통신, 자기홀극의 존재 및 인간 의식의 복제 가능성은 가정으로도 확증하지 않는다. 3600년은 2026년부터 1574년 후이다. 3600년 말 상태를 대표값으로 사용한다.
 
 문헌 검토는 탐색적 서술 검토이다. 2024\textasciitilde{}2026년의 공개 학술 논문과 기관 자료를 우선하고, 이론의 원전과 경제학을 보완하였다. 검색 주제는 핵융합 점화·삼중수소, 자기홀극 탐색·촉매 효과, 항성 복사와 방열, 광압 돛, 전뇌화, 물질 흐름 및 자본 형성이었다. DOI, 출판사 또는 공식 기관 페이지에서 제목 및 관련 초록·정보를 확인했다. 전 문헌의 원자료·실험 결과를 재분석하거나 체계적 문헌고찰을 완료한 것은 아니다.
 
 \subsection*{1.1 근거 수준의 구분}
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{표 1.} 분야별로 확인된 근거와 남은 조건. 자료: 표에 표시한 문헌.}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L}
+\begin{tabularx}{\textwidth}{LLL}
 \toprule
 \textbf{분야} & \textbf{확인된 지식 및 최근 근거} & \textbf{아직 충족해야 할 조건} \\
 \midrule
 핵융합 & NIF 표적 에너지 이득 1 초과 [1]; 삼중수소 재고·포획 연구 [2] & 발전소 전체 순전력, 지속 운전, 연료 자립 \\
-자기홀극 & 촉매 반응의 이론 [3]; IceCube 및 MoEDAL 탐색 [4--6] & 발견, 반응률, 회수율, 경제성 전부 미확립 \\
+자기홀극 & 촉매 반응의 이론 [3]; IceCube 및 MoEDAL 탐색 [4–6] & 발견, 반응률, 회수율, 경제성 전부 미확립 \\
 우주 태양광 & SSPD-1 실험 [7]; 항성 복사 열역학 [8] & 대량 궤도 생산, 통합 발전·전송·정비 \\
 라이트세일 & 2024년 유연 돛 안정성 모형 [9]; 2025년 방사압 실험 [10] & 수송 규모의 광학·열·운영 실증 \\
 전뇌화 & 초파리 뇌 연결지도 [11]; 개념 로드맵 [12] & 기능·기억·인격·의식의 재현 근거 \\
 성장경제 & 내생 성장 이론 [13]; 과업 기반 AI 생산성 [14] & 장기 우주 산업 생산함수와 비용 실측 \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
 원리상 허용된다는 주장, 실험에 성공했다는 주장, 대규모 산업화가 가능하다는 주장은 서로 다르다. 본 연구가 사용하는 효율, 면적질량, 성장률 및 재활용률은 미래 실측값이 아니라 반증 가능한 조건부 입력이다.
@@ -117,13 +121,15 @@ We model a speculative civilization combining distributed D--T fusion, hypotheti
 P_m=\eta_m\dot m_m c^2,\qquad 0\leq\eta_m\leq1.
 \]
 
-여기서 $\eta_m$은 원료 정지질량에 대한 방출분율과 순전력 회수효율의 곱이다. $E=mc^2$는 추출 가능성을 보장하지 않는다. Callan--Rubakov 계열의 촉매 효과는 모형 의존적이며 관련 관측 탐색은 발견의 증거가 아니다. [3--6] 촉매 수 $N_M$, 촉매당 평균 반응률 $r$, 반응당 회수 가능한 에너지 $E_r$를 정의하면 $P_m\leq N_MrE_r$이다. 양성자 정지질량 상한 약 $1.50\times10^{-10}$ J/반응을 사용하고 회수율 50\%를 가정하면 1 TW의 전력을 위해 약 $1.33\times10^{22}$ 반응/초가 필요하다. 실제 반응률, 촉매 확보량, 반응 생성물, 회수 가능한 에너지 및 가동률의 실험치가 없으므로 필요한 촉매 수, 건설비 및 기술 개발 기간을 추정할 수 없다.
+여기서 $\eta_m$은 원료 정지질량에 대한 방출분율과 순전력 회수효율의 곱이다. $E=mc^2$는 추출 가능성을 보장하지 않는다. Callan–Rubakov 계열의 촉매 효과는 모형 의존적이며 관련 관측 탐색은 발견의 증거가 아니다. [3–6] 촉매 수 $N_M$, 촉매당 평균 반응률 $r$, 반응당 회수 가능한 에너지 $E_r$를 정의하면 $P_m\leq N_MrE_r$이다. 양성자 정지질량 상한 약 $1.50\times10^{-10}$ J/반응을 사용하고 회수율 50\%를 가정하면 1 TW의 전력을 위해 약 $1.33\times10^{22}$ 반응/초가 필요하다. 실제 반응률, 촉매 확보량, 반응 생성물, 회수 가능한 에너지 및 가동률의 실험치가 없으므로 필요한 촉매 수, 건설비 및 기술 개발 기간을 추정할 수 없다.
 
 50\% 순효율의 정지질량 변환 가정:
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{표 2.} 순효율 50\% 물질변환의 원료 질량. 자료: 필자 계산.}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L}
+\begin{tabular}{lll}
 \toprule
 \textbf{유효 출력} & \textbf{일일 원료 질량} & \textbf{연간 원료 질량} \\
 \midrule
@@ -132,7 +138,8 @@ P_m=\eta_m\dot m_m c^2,\qquad 0\leq\eta_m\leq1.
 1 PW & 1.923 t & 702 t \\
 1 EW & 1,923 t & 702,251 t \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
+\end{minipage}
 \end{center}
 
 도심에서 소형 발전을 할 수 있다고 해서 폐열이 사라지지 않는다. 1 TW의 소비·변환 열을 매우 좁은 지역에 집중시키는 것은 대기·냉각·생태계 제약을 발생시킨다. 물질변환기가 도입되더라도 도시의 규모와 위치를 별도로 설계해야 한다.
@@ -147,13 +154,13 @@ P_s=\eta_s f L\leq L.
 
 30\% 순효율일 때 1\% 수집은 $1.1484\times10^{24}$ W, 10\%는 $1.1484\times10^{25}$ W, 100\%는 $1.1484\times10^{26}$ W이다. 100\%는 이상적인 광자 포획 시나리오로, 실제 궤도 안정성·상호 차폐·광학 두께·열 상호작용 등은 고려되지 않았다. 항성 복사로부터 가능한 일을 평가하려면 복사의 엔트로피와 온도 조건도 포함해야 한다. [8]
 
-문명의 전체 발전량은 $P=P_f+P_m+P_s$이지만 서로 다른 전력의 원천을 중복 계상해서는 안 된다. 물질변환이 무한한 전력 공급원이라는 전제도 불가하다. 질량 $M$의 비재생 연료를 기간 $\tau$ 동안 완전히 소비할 수 있다는 가정하에서도 기간평균 출력은 $\eta_mMc^2/\tau$ 이하이다. 따라서 별의 광도, 변환 한계, 사용 기간, 가용 질량 및 시스템 경계를 정하지 않은 '인류 최대 출력'은 하나의 유한 숫자로 제시할 수 없다.
+문명의 전체 발전량은 $P=P_f+P_m+P_s$이지만 서로 다른 전력의 원천을 중복 계상해서는 안 된다. 물질변환이 무한한 전력 공급원이라는 전제도 불가하다. 질량 $M$의 비재생 연료를 기간 $\tau$ 동안 완전히 소비할 수 있다는 가정하에서도 기간평균 출력은 $\eta_mMc^2/\tau$ 이하이다. 따라서 별의 광도, 변환 한계, 사용 기간, 가용 질량 및 시스템 경계를 정하지 않은 ‘인류 최대 출력’은 하나의 유한 숫자로 제시할 수 없다.
 
 \section*{3. 항성계 설비의 물질 요구와 방열}
 
 \subsection*{3.1 설비의 기하와 질량}
 
-공전 반지름 $r=1\ \mathrm{AU}=1.496\times10^{11}$ m, 수집면에서 태양광 복사조도 $F=L/(4\pi r^2)=1361.17$ W/m\textsuperscript{2}로 계산한다. $A_c$는 태양 방향으로 투영된 유효 수집면적이다.
+공전 반지름 $r=1\ \mathrm{AU}=1.496\times10^{11}$ m, 수집면에서 태양광 복사조도 $F=L/(4\pi r^2)=1361.17$ W/m²로 계산한다. $A_c$는 태양 방향으로 투영된 유효 수집면적이다.
 
 \[
 A_c=\frac{P_s}{\eta_s F}.
@@ -166,13 +173,15 @@ A_r=\frac{P_s/\eta_s}{\epsilon\sigma T^4},\qquad
 M=\rho_c A_c+\rho_r A_r=\mu P_s.
 \]
 
-여기서 5 kg/m\textsuperscript{2}의 수집기 면적질량 $\rho_c$, 1 kg/m\textsuperscript{2}의 유효 방열면 면적질량 $\rho_r$를 가정한다. 이 모형의 $\mu=0.0127484$ kg/W, 즉 약 78.4 W/kg의 유효 특정출력을 요구한다. 600 K는 뜨거운 공정용 방열온도이지 300 K의 인지 연산 장치를 냉각할 수 있다는 의미는 아니다. 열펌프가 필요할 경우 추가 전력이 든다. 300 K로 낮추면 방열면적은 16배이고 총 질량계수는 0.0203082 kg/W로 증가한다.
+여기서 5 kg/m²의 수집기 면적질량 $\rho_c$, 1 kg/m²의 유효 방열면 면적질량 $\rho_r$를 가정한다. 이 모형의 $\mu=0.0127484$ kg/W, 즉 약 78.4 W/kg의 유효 특정출력을 요구한다. 600 K는 뜨거운 공정용 방열온도이지 300 K의 인지 연산 장치를 냉각할 수 있다는 의미는 아니다. 열펌프가 필요할 경우 추가 전력이 든다. 300 K로 낮추면 방열면적은 16배이고 총 질량계수는 0.0203082 kg/W로 증가한다.
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{표 3.} 목표 출력별 수집면적, 방열면적, 설비 질량. 자료: 필자 계산.}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L L}
+\begin{tabularx}{\textwidth}{LLLL}
 \toprule
-\textbf{유효 출력 W} & \textbf{수집면적 m\textsuperscript{2}} & \textbf{방열면적 m\textsuperscript{2}} & \textbf{설비 질량 kg} \\
+\textbf{유효 출력 W} & \textbf{수집면적 m²} & \textbf{방열면적 m²} & \textbf{설비 질량 kg} \\
 \midrule
 $10^{16}$ & $2.45\times10^{13}$ & $5.04\times10^{12}$ & $1.27\times10^{14}$ \\
 $10^{20}$ & $2.45\times10^{17}$ & $5.04\times10^{16}$ & $1.27\times10^{18}$ \\
@@ -181,6 +190,7 @@ $1.1484\times10^{24}$ (1\%) & $2.81\times10^{21}$ & $5.79\times10^{20}$ & $1.46\
 $1.1484\times10^{26}$ (100\%) & $2.81\times10^{23}$ & $5.79\times10^{22}$ & $1.46\times10^{24}$ \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
 수성 질량 $M_{Merc}=3.301\times10^{23}$ kg [16]을 단순 비교 기준으로 사용한다. 수성 질량의 10\%를 가용 비재생 자원 예산으로 \textbf{가정}한 경우 정적 상한은
@@ -206,8 +216,10 @@ P_{\max}=\min(\eta_s L,M_{budget}/\mu) =2.589\times10^{24}\ \mathrm W.
 \textbf{예시:} 전체 유효 출력 $10^{24}$ W, 핵융합 0.01\%, 물질변환 0.1\%, 태양광 99.89\%로 배분한다. 이는 사용자의 규모별 에너지원 분리를 수치로 표현하기 위한 임의 배분이다.
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{표 4.} 용도별 전력 배분의 예. 자료: 필자 계산.}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L}
+\begin{tabularx}{\textwidth}{LLL}
 \toprule
 \textbf{용도별 공급} & \textbf{전력 W} & \textbf{연료 또는 설비 요구} \\
 \midrule
@@ -216,9 +228,10 @@ P_{\max}=\min(\eta_s L,M_{budget}/\mu) =2.589\times10^{24}\ \mathrm W.
 항성광 발전 & $9.989\times10^{23}$ & 태양광 설비 $1.273\times10^{22}$ kg \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
-이 혼합 사례에서 연료·설비 건설 외의 경제 비용은 아직 추정할 수 없다. 인지 연산, 광압 수송, 구조물 확장, 생명유지와 유지보수는 공급 전력의 사용처이고 에너지원 비중과 별개다. 중복 없는 수요 분해 $\alpha_c+\alpha_b+\alpha_{build}+\alpha_{life}+\alpha_{other}\leq1$가 필요하다. 또한 지구 반지름으로 계산한 표면적은 약 $5.10\times10^{14}$ m\textsuperscript{2}이다. 예컨대 $10^{16}$ W를 지구에서 소비해 열로 방출하면 평균 약 19.6 W/m\textsuperscript{2}가 추가된다. 기후적 안전 수준을 뜻하지 않으며, 대규모 출력은 우주로 분산할 필요가 있음을 보여주는 열수지 예시이다.
+이 혼합 사례에서 연료·설비 건설 외의 경제 비용은 아직 추정할 수 없다. 인지 연산, 광압 수송, 구조물 확장, 생명유지와 유지보수는 공급 전력의 사용처이고 에너지원 비중과 별개다. 중복 없는 수요 분해 $\alpha_c+\alpha_b+\alpha_{build}+\alpha_{life}+\alpha_{other}\leq1$가 필요하다. 또한 지구 반지름으로 계산한 표면적은 약 $5.10\times10^{14}$ m²이다. 예컨대 $10^{16}$ W를 지구에서 소비해 열로 방출하면 평균 약 19.6 W/m²가 추가된다. 기후적 안전 수준을 뜻하지 않으며, 대규모 출력은 우주로 분산할 필요가 있음을 보여주는 열수지 예시이다.
 
 \section*{5. 경제적 자본 축적과 재화 배분}
 
@@ -238,7 +251,7 @@ K_{t+1}=(1-\delta_K)K_t+sY_t\cdot1\mathrm{yr}
 
 \subsection*{5.2 목표별 자본 및 재화}
 
-미래 시스템의 설치비 $\kappa=1$ 2025년 달러 등가/W를 중간 가정으로 적용하면 목표 $10^{24}$ W에 필요한 발전 설비 자본 $K_s=\kappa P_s=10^{24}$ 달러 등가이다. 현 세계 GDP의 약 84.7억 배에 해당하는 1회성 자본, 가정한 현 총자본 스톡의 28.2억 배이다. 이 비율은 시점이 다른 스톡/플로 비교이므로 각각 '현 GDP 연간 규모의 몇 년분', '현 가정 자본의 몇 배'로 해석한다.
+미래 시스템의 설치비 $\kappa=1$ 2025년 달러 등가/W를 중간 가정으로 적용하면 목표 $10^{24}$ W에 필요한 발전 설비 자본 $K_s=\kappa P_s=10^{24}$ 달러 등가이다. 현 세계 GDP의 약 84.7억 배에 해당하는 1회성 자본, 가정한 현 총자본 스톡의 28.2억 배이다. 이 비율은 시점이 다른 스톡/플로 비교이므로 각각 ‘현 GDP 연간 규모의 몇 년분’, ‘현 가정 자본의 몇 배’로 해석한다.
 
 1500년간 균등 건설(교체 제외)은 연평균 $6.67\times10^{20}$ 달러/년이다. 현재 GDP의 약 565만 배이다. 목표점에서 연 1\% 교체비용과 연간 GDP 중 3\% 프로젝트 배분을 유지하려면
 
@@ -270,8 +283,10 @@ U_{t+1}&=U_t+\max(0,\mu\Delta P_t-\zeta\mu D_t).
 누적 채굴 예산은 수성 질량의 10\%로 고정하였다. 감가율 1\% 및 회수율 95\%가 유지되는 동안 비재생 자원의 소모이 존재한다. 회수된 재료 중 당해 연도 사용하지 못한 양은 저장하지 않는 것으로 모형화하였다. 실제 물류에는 저장, 다년 건설 및 정비 지연이 존재한다.
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{표 5.} 세 시나리오의 입력값. 자료: 필자 계산.}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L L}
+\begin{tabular}{llll}
 \toprule
 \textbf{입력값} & \textbf{보수} & \textbf{중간} & \textbf{낙관} \\
 \midrule
@@ -282,7 +297,8 @@ U_{t+1}&=U_t+\max(0,\mu\Delta P_t-\zeta\mu D_t).
 감가율/년 & 1\% & 1\% & 1\% \\
 질량 회수율 & 95\% & 95\% & 95\% \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
+\end{minipage}
 \end{center}
 
 시나리오의 연도 수치는 실현확률·통계 신뢰구간이 아니다. 5000년까지의 결정론적 조건부 궤적을 비교한다.
@@ -290,8 +306,10 @@ U_{t+1}&=U_t+\max(0,\mu\Delta P_t-\zeta\mu D_t).
 \subsection*{6.2 결과와 도달 시간}
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{표 6.} 목표 출력 최초 달성 연도. 자료: 필자 계산.}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L L}
+\begin{tabularx}{\textwidth}{LLLL}
 \toprule
 \textbf{출력 목표} & \textbf{보수} & \textbf{중간} & \textbf{낙관} \\
 \midrule
@@ -303,15 +321,22 @@ $1.1484\times10^{25}$ W & 미도달 & 미도달 & 미도달 \\
 $1.1484\times10^{26}$ W & 미도달 & 미도달 & 미도달 \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
 \textit{표: 각 목표 출력 최초 달성 연도(서기, 5000년까지 계산). 달성 후 지속 여부는 별개이다.}
 
-!조건부 출력 경로와 누적 신규 물질 사용률. 3600년의 수직선과 100\% 수집 이론선이 표시되어 있다. 2100년 전 출력 0은 로그축 표시를 위해 $10^8$ W 바닥값으로 나타냈다.\{width=78\%\}
+\begin{center}
+\includegraphics[width=0.78\textwidth]{../results/capacity_paths.png}
+
+{\small 조건부 출력 경로와 누적 신규 물질 사용률. 3600년의 수직선과 100\% 수집 이론선이 표시되어 있다. 2100년 전 출력 0은 로그축 표시를 위해 $10^8$ W 바닥값으로 나타냈다.}
+\end{center}
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{표 7.} 3600년 말의 시나리오별 값. 자료: 필자 계산.}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L L}
+\begin{tabularx}{\textwidth}{LLLL}
 \toprule
 \textbf{3600년 말 값} & \textbf{보수} & \textbf{중간} & \textbf{낙관} \\
 \midrule
@@ -326,6 +351,7 @@ $1.1484\times10^{26}$ W & 미도달 & 미도달 & 미도달 \\
 병목 & 제조량 & 신규 물질 & 신규 물질 \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
 중간 가정에서 3600년 연간 GDP는 $4.06\times10^{27}$ 달러 등가, 회계상 전체 자본은 $1.73\times10^{28}$ 달러 등가이다. 초기 가정 총자본의 약 $4.87\times10^{13}$ 배이다. 보수·낙관 가정의 총자본 증가 배율은 각각 $1.07\times10^7$, $1.97\times10^{20}$이다. 이 막대한 수치는 GDP의 외생적 지수성장을 기계적으로 1574년 지속한 결과로, 독립적 실물경제 예측으로 해석할 수 없다. 물질이 먼저 소진되면 실제 지출은 배분 상한보다 작아진다.
@@ -335,8 +361,10 @@ $1.1484\times10^{26}$ W & 미도달 & 미도달 & 미도달 \\
 \subsection*{6.3 민감도와 역산}
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{표 8.} 중간 시나리오의 민감도. 자료: 필자 계산.}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L}
+\begin{tabularx}{\textwidth}{LLL}
 \toprule
 \textbf{중간 시나리오에서 변경} & \textbf{3600년 출력 W} & \textbf{$10^{24}$ W 최초 도달} \\
 \midrule
@@ -352,6 +380,7 @@ GDP 성장률 1\% & $1.13\times10^{21}$ & 4282 \\
 감가율 0.2\% & $2.50\times10^{24}$ & 3269 \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
 동일 연도 값의 역전은 재료 예산을 빠르게 소진하는 정책의 결과다. 이것은 늦게 건설하는 것이 항상 최적이라는 의미가 아니다. 생산 기간이 주는 누적 사용가치와 유지·대체 손실을 함께 평가해야 한다. 다른 단일 변수 테스트(프로젝트 예산 1\%, 제조 에너지 100배 등)는 CSV에 포함하였다. 외생적 선물 기술을 3600년부터 연속 $10^{21}$ W의 보조전력으로 투입한 경우도 보수 및 중간 시나리오에서 계산했다. 가용 건설에너지 제약에만 보조전력을 추가하면 각 시나리오의 3600년 태양광 출력은 그대로이다. 제조 능력과 신규 재료가 병목이기 때문이다. 외생 기술 자체의 발전 자본과 연료는 이 민감도 계산의 경계 밖이며, 따라서 총 시스템의 경제성 평가는 아니다. 이 결과는 입력 불확실성에 대한 국소 민감도이며, 확률 분포를 추정하지 않았으므로 도달 확률을 제시할 수 없다.
@@ -371,8 +400,10 @@ N\leq\min\left(\frac{P_c}{p_d},\frac R{r_d},\frac H{m_d},\frac Q{h_d},\frac B{b_
 인간의 실제 전뇌화 전력은 알 수 없다. 전력만을 기준으로 전체 유효 전력의 10\%를 인지에 배분하면 다음과 같다.
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{표 9.} 출력별 디지털 개체 수 상한. 자료: 필자 계산.}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L L}
+\begin{tabularx}{\textwidth}{LLLL}
 \toprule
 \textbf{전체 유효 출력} & \textbf{100 W/개체} & \textbf{1 kW/개체} & \textbf{10 kW/개체} \\
 \midrule
@@ -382,9 +413,10 @@ $10^{24}$ W & $10^{21}$ & $10^{20}$ & $10^{19}$ \\
 $1.1484\times10^{26}$ W & $1.15\times10^{23}$ & $1.15\times10^{22}$ & $1.15\times10^{21}$ \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
-예를 들어 중간 시나리오의 3600년에는 1 kW 기준 전력상 $2.20\times10^{20}$개의 연산 개체 상한이 나온다. 이는 '인류 인구', 의식의 수 또는 실제 지능의 수가 아니다. 현대 데이터센터는 2024년 415 TWh를 소비했다 [23]. 대규모 AI 활용에는 현재보다 현재보다 훨씬 큰 전력·냉각·연산 인프라가 필요하지만 하드웨어 수량 및 자본 배수는 미정이다.
+예를 들어 중간 시나리오의 3600년에는 1 kW 기준 전력상 $2.20\times10^{20}$개의 연산 개체 상한이 나온다. 이는 ‘인류 인구’, 의식의 수 또는 실제 지능의 수가 아니다. 현대 데이터센터는 2024년 415 TWh를 소비했다 [23]. 대규모 AI 활용에는 현재보다 현재보다 훨씬 큰 전력·냉각·연산 인프라가 필요하지만 하드웨어 수량 및 자본 배수는 미정이다.
 
 온도 300 K에서 란다우어의 논리적 비가역 1비트 소거에 대한 열역학적 하한 [24]은 $k_BT\ln2=2.871\times10^{-21}$ J이다. 특정 컴퓨터의 연산당 전력 실측치와는 다르다. $10^{23}$ W의 배정 전력은 이상적인 약 $3.48\times10^{43}$ 비트 소거/초의 상한에 해당한다. 실제 오류정정, 통신, 메모리와 속도 제약은 훨씬 더 엄격할 수 있다. 2024년 초파리 뇌의 연결지도 연구 [11]는 뇌 연결성의 기술적 진전을 보여주지만 인간 전뇌화나 의식의 재현을 증명하지 않는다. 10광년 떨어진 두 노드 사이 동기화는 편도 최소 10년이므로 항성 간 인지 자원은 독립적 운영과 지연 교환을 전제로 해야 한다.
 
@@ -401,8 +433,10 @@ Lean 4.19.0의 표준 라이브러리(Std)만 사용하여 자연수 단위의 �
 아래 단계는 명목 연도보다 달성지표를 우선하는 검증 계획이다. 연도 자체의 보증 또는 모든 혁신이 실현된다는 예측이 아니다.
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{표 10.} 단계별 검증 목표. 자료: 필자 계산.}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L}
+\begin{tabularx}{\textwidth}{LLL}
 \toprule
 \textbf{단계} & \textbf{필수 검증 또는 목표} & \textbf{연결 연구} \\
 \midrule
@@ -414,17 +448,20 @@ Lean 4.19.0의 표준 라이브러리(Std)만 사용하여 자연수 단위의 �
 인지 연산 & 실측 지원전력, 기능·인지 과업 및 권리 & 전뇌화 불확실성, 냉각 및 통신 계정 \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
 연구의 한계는 다음과 같다. 첫째, 태양광 설비의 질량은 도출된 기하·방열 조건을 기반으로 하지만 면적질량에 대한 산업 실측치가 없다. 실제 자원 추출·정제·운송·궤도 제어·연산 장치의 질량은 더 커질 수 있다. 둘째, 경제 모형은 장기 GDP를 외생적으로 두기 때문에 사용 가능한 전력과 생산요소가 GDP를 제한하는 양방향 내생 관계를 아직 입증하지 못한다. 셋째, 자기홀극과 전뇌화는 경험적 성숙도·개발 확률·달성 시간을 정할 근거가 없으므로 전체 시뮬레이션은 태양광 설비에 한정하였다. 넷째, 3600년까지 전쟁·거버넌스·기술 단절·생태 제약과 자원권을 추정하지 않았다. 다섯째, 승수 효과 및 미래 자본의 질적 변화, 노동·소비·불평등을 단일 달러 등가로 나타내는 한계가 있다.
 
-후속 연구에서는 $I$ 광물별 물질 흐름과 열을 다부문 투입산출 모형에 연결하고, (II) 생산함수의 에너지·자본·중간재·자동화 노동 비율을 실제 데이터로 교정하며, (III) 공정별 자원 수율·재활용 및 다년 시간 지연을 포함한 최적 제어 연구를 진행하고, (IV) 항성간 확장을 광속·수송비용에 따라 지역별 모형으로 분리하고, $V$ Lean에서 실수 부등식·단위형·연속 동역학으로 검증 범위를 확장해야 한다.
+후속 연구에서는 (I) 광물별 물질 흐름과 열을 다부문 투입산출 모형에 연결하고, (II) 생산함수의 에너지·자본·중간재·자동화 노동 비율을 실제 데이터로 교정하며, (III) 공정별 자원 수율·재활용 및 다년 시간 지연을 포함한 최적 제어 연구를 진행하고, (IV) 항성간 확장을 광속·수송비용에 따라 지역별 모형으로 분리하고, (V) Lean에서 실수 부등식·단위형·연속 동역학으로 검증 범위를 확장해야 한다.
 
 \section*{10. 결론}
 
 가설적 에너지 원천의 존재와 문명이 이를 활용하는 능력은 서로 다른 문제이다. 3600년대의 조건부 목표 $10^{24}$ W는 현 전력에서 약 1.70\%의 장기 복리성장을 요구하는 동시에, 설비·산업·재활용·자본을 지금과 비교할 수 없을 정도로 확대해야 한다. 특정 자원 예산 안에서는 항성의 출력보다 물질 예산 및 감가상각이 먼저 병목이 될 수 있다. 기술의 도입 여부가 불명확한 자기홀극 물질변환을 전제하지 않아도 이 물리경제학적 결론은 성립한다. 문명 최대 규모는 전력량 한 개의 숫자가 아니라 가용 질량, 자본, 열, 시간, 운송과 인지 자원의 다중 제약 집합으로 제시해야 한다.
 
 \textbf{자료·코드의 이용 가능성:} 재현 패키지에 포함. 원본 코드 Apache 2.0, 원고 및 생성 결과 CC BY 4.0. ChatGPT는 문헌 탐색, 모형 설계, 코드, 계산, 증명 작성, 원고 작성에 상당 부분 사용되었다. 사용자 연구 지시에 따른 조건부 모델이며 독립적인 인간 연구자의 재현이나 동료심사를 주장하지 않는다. 초기 개념은 익명 기여자의 아이디어에서 출발했다. 추가 전문 평가가 필요하다.
+
+2026년 12월 26일 개정에서 Claude(Anthropic)를 사용해 서지를 대조하고 표 제목과 누락된 그림을 보완했다.
 
 \section*{참고문헌}
 
@@ -438,20 +475,21 @@ Lean 4.19.0의 표준 라이브러리(Std)만 사용하여 자연수 단위의 �
   \item Caltech (2024). Space Solar Power Project Ends First In-Space Mission with Successes and Lessons. \href{https://www.caltech.edu/about/news/space-solar-power-project-ends-first-in-space-mission-with-successes-and-lessons}{Institutional report}.
   \item Wright, J. T. (2023). Application of the Thermodynamics of Radiation to Dyson Spheres as Work Extractors and Computational Engines and Their Observational Consequences. \textit{Astrophysical Journal} 956, 34. \href{https://doi.org/10.3847/1538-4357/acf44f}{DOI}.
   \item Gao, R., Kelzenberg, M. D., \& Atwater, H. A. (2024). Dynamically stable radiation pressure propulsion of flexible lightsails for interstellar exploration. \textit{Nature Communications} 15, 4203. \href{https://doi.org/10.1038/s41467-024-47476-1}{DOI}.
-  \item Michaeli, L. et al. (2025). Direct radiation pressure measurements for lightsail membranes. \textit{Nature Photonics} 19, 369--377. \href{https://doi.org/10.1038/s41566-024-01605-w}{DOI}.
-  \item Dorkenwald, S. et al. (2024). Neuronal wiring diagram of an adult brain. \textit{Nature} 634, 124--138. \href{https://doi.org/10.1038/s41586-024-07558-y}{DOI}.
+  \item Michaeli, L. et al. (2025). Direct radiation pressure measurements for lightsail membranes. \textit{Nature Photonics} 19, 369–377. \href{https://doi.org/10.1038/s41566-024-01605-w}{DOI}.
+  \item Dorkenwald, S. et al. (2024). Neuronal wiring diagram of an adult brain. \textit{Nature} 634, 124–138. \href{https://doi.org/10.1038/s41586-024-07558-y}{DOI}.
   \item Sandberg, A., \& Bostrom, N. (2008). Whole Brain Emulation: A Roadmap. Technical Report 2008-3, University of Oxford. \href{https://ora.ox.ac.uk/objects/uuid\%3Aa6880196-34c7-47a0-80f1-74d32ab98788}{Repository}.
-  \item Romer, P. M. (1990). Endogenous Technological Change. \textit{Journal of Political Economy} 98, S71--S102. \href{https://doi.org/10.1086/261725}{DOI}.
-  \item Acemoglu, D. (2025). The simple macroeconomics of AI. \textit{Economic Policy} 40, 13--58. \href{https://doi.org/10.1093/epolic/eiae042}{DOI}.
+  \item Romer, P. M. (1990). Endogenous Technological Change. \textit{Journal of Political Economy} 98, S71–S102. \href{https://doi.org/10.1086/261725}{DOI}.
+  \item Acemoglu, D. (2025). The simple macroeconomics of AI. \textit{Economic Policy} 40, 13–58. \href{https://doi.org/10.1093/epolic/eiae042}{DOI}.
   \item NASA NSSDC. Sun Fact Sheet. \href{https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html}{Data}.
   \item Canadian Space Agency. Mercury planet. \href{https://www.csa-asc.gc.ca/eng/astronomy/solar-system/mercury.asp}{Data}.
   \item UNEP International Resource Panel (2024). Global Resources Outlook 2024, section 2.3.1. \href{https://www.unep.org/en/publications/report/global-resources-outlook-2024}{Report}.
-  \item Parkin, K. L. G. (2018). The Breakthrough Starshot system model. \textit{Acta Astronautica} 152, 370--384. \href{https://doi.org/10.1016/j.actaastro.2018.08.035}{DOI}.
+  \item Parkin, K. L. G. (2018). The Breakthrough Starshot system model. \textit{Acta Astronautica} 152, 370–384. \href{https://doi.org/10.1016/j.actaastro.2018.08.035}{DOI}.
   \item World Bank. GDP (current US\$), World, 2025. \href{https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=1W}{WDI NY.GDP.MKTP.CD}.
   \item World Bank. Gross fixed capital formation (current US\$), World, 2024. \href{https://data.worldbank.org/indicator/NE.GDI.FTOT.CD?locations=1W}{WDI: fixed capital}.
   \item IEA (2025). World Energy Investment 2025: executive summary. \href{https://www.iea.org/reports/world-energy-investment-2025/executive-summary}{Report}.
   \item IEA (2026). Electricity Mid-Year Update 2026: executive summary. \href{https://www.iea.org/reports/electricity-mid-year-update-2026/executive-summary}{Report}.
   \item IEA (2025). Energy and AI: executive summary. \href{https://www.iea.org/reports/energy-and-ai/executive-summary}{Report}.
-  \item Landauer, R. (1961). Irreversibility and heat generation in the computing process. \textit{IBM Journal of Research and Development} 5, 183--191. \href{https://doi.org/10.1147/rd.53.0183}{DOI}.
+  \item Landauer, R. (1961). Irreversibility and heat generation in the computing process. \textit{IBM Journal of Research and Development} 5, 183–191. \href{https://doi.org/10.1147/rd.53.0183}{DOI}.
 \end{enumerate}
+
 \end{document}

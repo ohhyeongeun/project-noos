@@ -23,6 +23,7 @@
 \usepackage{array}
 \usepackage{longtable}
 \usepackage{tabularx}
+\usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{caption}
@@ -56,17 +57,17 @@
 
 \section*{摘要（原韩文摘要）}
 
-如果仅用能源产量评估高度先进文明的增长潜力，可能低估材料供应、废热、设备更新、生产能力与资本配置之间的相互作用。本文将一个分层的设想转化为条件性数学模型：小型 D--T 核聚变、假设用于城市的磁单极子催化物质转换，以及为恒星系光压交通网络供能的太阳能发电。在 1 AU 处，假定太阳辐射收集转换效率为 30\%、有效散热温度为 600 K、收集器和散热器的面密度分别为 5 kg/m\textsuperscript{2} 和 1 kg/m\textsuperscript{2}，则净输出 $10^{24}$ W 需要约 $1.275\times10^{22}$ kg 的装机物质。以当今用电水平为基准，功率须以约 1.70\% 的年均复合增长率持续增长 1574 年。模型假定太空工业自 2100 年启动，按年联合考察资本、工业产量、建设能耗、不可再生物质和恒星辐射的约束。保守、中间、乐观情景在 3600 年末的太阳能净输出分别为 $2.13\times10^{19}$、$2.20\times10^{24}$ 和 $1.78\times10^{24}$ W。在乐观情景中，由于物质预算有限且设备更新造成累计损失，更快扩张不保证长期输出更高。研究实际用 Lean 4 编译验证了资源守恒、约束交集、上界及单调性等抽象定理，并另行执行了 Python 数值测试。结论是物理经济模型的条件性量级估计，并不证明未经实证的技术或未来时间表可行。
+如果仅用能源产量评估高度先进文明的增长潜力，可能低估材料供应、废热、设备更新、生产能力与资本配置之间的相互作用。本文将一个分层的设想转化为条件性数学模型：小型 D–T 核聚变、假设用于城市的磁单极子催化物质转换，以及为恒星系光压交通网络供能的太阳能发电。在 1 AU 处，假定太阳辐射收集转换效率为 30\%、有效散热温度为 600 K、收集器和散热器的面密度分别为 5 kg/m² 和 1 kg/m²，则净输出 $10^{24}$ W 需要约 $1.275\times10^{22}$ kg 的装机物质。以当今用电水平为基准，功率须以约 1.70\% 的年均复合增长率持续增长 1574 年。模型假定太空工业自 2100 年启动，按年联合考察资本、工业产量、建设能耗、不可再生物质和恒星辐射的约束。保守、中间、乐观情景在 3600 年末的太阳能净输出分别为 $2.13\times10^{19}$、$2.20\times10^{24}$ 和 $1.78\times10^{24}$ W。在乐观情景中，由于物质预算有限且设备更新造成累计损失，更快扩张不保证长期输出更高。研究实际用 Lean 4 编译验证了资源守恒、约束交集、上界及单调性等抽象定理，并另行执行了 Python 数值测试。结论是物理经济模型的条件性量级估计，并不证明未经实证的技术或未来时间表可行。
 
 \textbf{关键词：}恒星系工业、戴森群、核聚变、磁单极子、光压推进、认知资源、资本积累、形式验证
 
 \section*{摘要（原英文摘要）}
 
-\textbf{先进文明的分层能源体系与认知资源扩展：结合 Lean 验证的条件性存量---流量分析。}
+\textbf{先进文明的分层能源体系与认知资源扩展：结合 Lean 验证的条件性存量—流量分析。}
 
-我们对一个假想文明建模，其能源体系结合分布式 D--T 核聚变、假设性的磁单极子催化物质转换，以及用于光子推进运输的恒星太阳能。由于磁单极子催化与全脑仿真均未经实证，定量分析聚焦太阳能基础设施。在 1 AU 处，若净转换效率为 30\%，散热器有效工作温度为 600 K，且收集器与散热器面密度分别假定为 5 和 1 kg/m\textsuperscript{2}，则 $10^{24}$ W 需要 $1.275\times10^{22}$ kg 的装机物质。以当前约 3.2 TW 的用电需求为基准，到 3600 年所需的功率年均复合增长率为 1.70\%。逐年存量---流量模型纳入资金、制造吞吐量、建设能耗、有限的原生材料和恒星辐照通量约束。三个示例情景在 3600 年的太阳能输出分别为 $2.13\times10^{19}$、$2.20\times10^{24}$ 和 $1.78\times10^{24}$ W。部署较早可能降低远期产能，因为退役损失中无法回收的部分会耗用有限物质。Lean 4 核验抽象上界与守恒关系，可执行的 Python 测试核验数值不变量。这些条件性结果既非预测，也不是磁单极子能源技术或数字意识存在的证据。
+我们对一个假想文明建模，其能源体系结合分布式 D–T 核聚变、假设性的磁单极子催化物质转换，以及用于光子推进运输的恒星太阳能。由于磁单极子催化与全脑仿真均未经实证，定量分析聚焦太阳能基础设施。在 1 AU 处，若净转换效率为 30\%，散热器有效工作温度为 600 K，且收集器与散热器面密度分别假定为 5 和 1 kg/m²，则 $10^{24}$ W 需要 $1.275\times10^{22}$ kg 的装机物质。以当前约 3.2 TW 的用电需求为基准，到 3600 年所需的功率年均复合增长率为 1.70\%。逐年存量—流量模型纳入资金、制造吞吐量、建设能耗、有限的原生材料和恒星辐照通量约束。三个示例情景在 3600 年的太阳能输出分别为 $2.13\times10^{19}$、$2.20\times10^{24}$ 和 $1.78\times10^{24}$ W。部署较早可能降低远期产能，因为退役损失中无法回收的部分会耗用有限物质。Lean 4 核验抽象上界与守恒关系，可执行的 Python 测试核验数值不变量。这些条件性结果既非预测，也不是磁单极子能源技术或数字意识存在的证据。
 
-\textbf{关键词：}恒星工业；戴森群；能源经济学；存量---流量模型；资源约束；形式验证
+\textbf{关键词：}恒星工业；戴森群；能源经济学；存量—流量模型；资源约束；形式验证
 
 \section*{1. 研究目标与文献综述方法}
 
@@ -79,19 +80,22 @@
 \subsection*{1.1 区分证据层级}
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{表 1.} 各领域已确认的证据与未满足条件。资料：表中所列文献。}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L}
+\begin{tabularx}{\textwidth}{LLL}
 \toprule
 \textbf{领域} & \textbf{已确认的知识及近期证据} & \textbf{尚待满足的条件} \\
 \midrule
 核聚变 & NIF 靶能量增益超过 1 [1]；氚库存及滞留研究 [2] & 电站整体净电力、持续运行、燃料自给 \\
-磁单极子 & 催化反应理论 [3]；IceCube 和 MoEDAL 搜寻 [4--6] & 尚未确立发现、反应率、回收率或经济性 \\
+磁单极子 & 催化反应理论 [3]；IceCube 和 MoEDAL 搜寻 [4–6] & 尚未确立发现、反应率、回收率或经济性 \\
 太空太阳能 & SSPD-1 实验 [7]；恒星辐射热力学 [8] & 大规模在轨生产及发电、传输和维护的一体化 \\
 光帆 & 2024 年柔性光帆稳定性模型 [9]；2025 年辐射压实验 [10] & 运输规模下的光学、热与运行验证 \\
 全脑仿真 & 果蝇脑连接图谱 [11]；概念路线图 [12] & 功能、记忆、人格和意识可再现的证据 \\
 增长经济学 & 内生增长理论 [13]；基于任务的 AI 生产率 [14] & 长期太空工业生产函数及实测成本 \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
 在原理上可行、实验成功和能够实现大规模工业化是不同层级的结论。本文采用的效率、面密度、增长率与回收率均为可证伪的条件性输入，而非对未来的实测数据。
@@ -104,7 +108,7 @@
 {}^2\mathrm H+{}^3\mathrm H\rightarrow{}^4\mathrm{He}+n+17.6\ \mathrm{MeV}.
 \]
 
-完全反应的 D--T 燃料按单位质量释放的能量为 $e_f\approx3.38\times10^{14}\ \mathrm{J/kg}$。净电功率为 $P_f=\eta_f\dot m_f e_f$，其中 $\eta_f=0.40$ 是考虑运行辅助耗电和损失的未来假设。若年均维持 1 GW，氘和氚合计消耗约 234 kg/年；1 TW 则约为 234 t/年。这里只计消耗的燃料质量。氚约占 60\% 的质量，因此须另行核算锂增殖、 中子损失、放射性库存、屏蔽和部件更换。发电用核聚变仍须证明可重复点火或长期等离子体运行、能量回收及全厂净电力等。[1,2]
+完全反应的 D–T 燃料按单位质量释放的能量为 $e_f\approx3.38\times10^{14}\ \mathrm{J/kg}$。净电功率为 $P_f=\eta_f\dot m_f e_f$，其中 $\eta_f=0.40$ 是考虑运行辅助耗电和损失的未来假设。若年均维持 1 GW，氘和氚合计消耗约 234 kg/年；1 TW 则约为 234 t/年。这里只计消耗的燃料质量。氚约占 60\% 的质量，因此须另行核算锂增殖、 中子损失、放射性库存、屏蔽和部件更换。发电用核聚变仍须证明可重复点火或长期等离子体运行、能量回收及全厂净电力等。[1,2]
 
 \subsection*{2.2 假想物质转换器}
 
@@ -112,13 +116,15 @@
 P_m=\eta_m\dot m_m c^2,\qquad 0\leq\eta_m\leq1.
 \]
 
-$\eta_m$ 是原料静质量释放比例与净电力回收效率的乘积。$E=mc^2$ 并不保证该能量可被提取。Callan--Rubakov 类催化效应依赖具体模型，相关观测搜寻并不构成发现的证据。[3--6] 若定义催化体数量 $N_M$、每个催化体的平均反应率 $r$ 和每次反应可回收能量 $E_r$，则 $P_m\leq N_MrE_r$。以质子静质量能约 $1.50\times10^{-10}$ J/次为上界，并假定回收率为 50\%，则 1 TW 的电力需要约 $1.33\times10^{22}$ 次反应/秒。缺乏反应率、可获得的催化体数量、反应产物、可回收能量和运行率的实验数据，因此无法估计所需催化体数量、建造成本或技术开发时间。
+$\eta_m$ 是原料静质量释放比例与净电力回收效率的乘积。$E=mc^2$ 并不保证该能量可被提取。Callan–Rubakov 类催化效应依赖具体模型，相关观测搜寻并不构成发现的证据。[3–6] 若定义催化体数量 $N_M$、每个催化体的平均反应率 $r$ 和每次反应可回收能量 $E_r$，则 $P_m\leq N_MrE_r$。以质子静质量能约 $1.50\times10^{-10}$ J/次为上界，并假定回收率为 50\%，则 1 TW 的电力需要约 $1.33\times10^{22}$ 次反应/秒。缺乏反应率、可获得的催化体数量、反应产物、可回收能量和运行率的实验数据，因此无法估计所需催化体数量、建造成本或技术开发时间。
 
 假定静质量转换的净效率为 50\%：
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{表 2.} 净效率 50\% 的物质转换原料质量。资料：作者计算。}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L}
+\begin{tabular}{lll}
 \toprule
 \textbf{净输出} & \textbf{每日原料质量} & \textbf{每年原料质量} \\
 \midrule
@@ -127,7 +133,8 @@ $\eta_m$ 是原料静质量释放比例与净电力回收效率的乘积。$E=mc
 1 PW & 1.923 t & 702 t \\
 1 EW & 1,923 t & 702,251 t \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
+\end{minipage}
 \end{center}
 
 即使能在城市里建设小型发电装置，废热也不会消失。把 1 TW 的用电与转换所产生的热集中在狭小区域，将受到大气、冷却和生态约束。即使引入物质转换器，也须单独规划城市的规模与选址。
@@ -148,7 +155,7 @@ P_s=\eta_s f L\leq L.
 
 \subsection*{3.1 设施的几何与质量}
 
-轨道半径取 $r=1\ \mathrm{AU}=1.496\times10^{11}$ m；在收集面处，计算得太阳辐照度 $F=L/(4\pi r^2)=1361.17$ W/m\textsuperscript{2}。$A_c$ 为沿太阳方向投影的有效收集面积。
+轨道半径取 $r=1\ \mathrm{AU}=1.496\times10^{11}$ m；在收集面处，计算得太阳辐照度 $F=L/(4\pi r^2)=1361.17$ W/m²。$A_c$ 为沿太阳方向投影的有效收集面积。
 
 \[
 A_c=\frac{P_s}{\eta_s F}.
@@ -161,13 +168,15 @@ A_r=\frac{P_s/\eta_s}{\epsilon\sigma T^4},\qquad
 M=\rho_c A_c+\rho_r A_r=\mu P_s.
 \]
 
-此处假定收集器面密度 $\rho_c$ 为 5 kg/m\textsuperscript{2}，有效散热面面密度 $\rho_r$ 为 1 kg/m\textsuperscript{2}。模型的质量系数 $\mu=0.0127484$ kg/W，对应约 78.4 W/kg 的净比功率。600 K 是针对高温工艺的散热温度，不意味着可冷却温度为 300 K 的认知计算设备。若需热泵，还有额外耗电。散热温度降至 300 K 时，散热面积增加至 16 倍，总质量系数升至 0.0203082 kg/W。
+此处假定收集器面密度 $\rho_c$ 为 5 kg/m²，有效散热面面密度 $\rho_r$ 为 1 kg/m²。模型的质量系数 $\mu=0.0127484$ kg/W，对应约 78.4 W/kg 的净比功率。600 K 是针对高温工艺的散热温度，不意味着可冷却温度为 300 K 的认知计算设备。若需热泵，还有额外耗电。散热温度降至 300 K 时，散热面积增加至 16 倍，总质量系数升至 0.0203082 kg/W。
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{表 3.} 各输出目标的收集面积、散热面积与设施质量。资料：作者计算。}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L L}
+\begin{tabularx}{\textwidth}{LLLL}
 \toprule
-\textbf{净功率 W} & \textbf{收集面积 m\textsuperscript{2}} & \textbf{散热面积 m\textsuperscript{2}} & \textbf{设施质量 kg} \\
+\textbf{净功率 W} & \textbf{收集面积 m²} & \textbf{散热面积 m²} & \textbf{设施质量 kg} \\
 \midrule
 $10^{16}$ & $2.45\times10^{13}$ & $5.04\times10^{12}$ & $1.27\times10^{14}$ \\
 $10^{20}$ & $2.45\times10^{17}$ & $5.04\times10^{16}$ & $1.27\times10^{18}$ \\
@@ -176,6 +185,7 @@ $1.1484\times10^{24}$ (1\%) & $2.81\times10^{21}$ & $5.79\times10^{20}$ & $1.46\
 $1.1484\times10^{26}$ (100\%) & $2.81\times10^{23}$ & $5.79\times10^{22}$ & $1.46\times10^{24}$ \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
 取水星质量 $M_{Merc}=3.301\times10^{23}$ kg [16] 仅作量级比较。若\textbf{假定}其质量的 10\% 可作不可再生资源预算，则静态上界如下：
@@ -201,19 +211,22 @@ P_{\max}=\min(\eta_s L,M_{budget}/\mu) =2.589\times10^{24}\ \mathrm W.
 \textbf{示例：}把 $10^{24}$ W 总净输出按核聚变 0.01\%、物质转换 0.1\%、太阳能 99.89\% 分配。这是为了量化表达用户按规模区分能源来源的设想而任意采用的分配方式。
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{表 4.} 各能源的功率分配示例。资料：作者计算。}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L}
+\begin{tabularx}{\textwidth}{LLL}
 \toprule
 \textbf{能源供应类别} & \textbf{功率 W} & \textbf{燃料或设施需求} \\
 \midrule
-分布式核聚变 & $10^{20}$ & D--T 燃料 $2.34\times10^{13}$ kg/年 \\
+分布式核聚变 & $10^{20}$ & D–T 燃料 $2.34\times10^{13}$ kg/年 \\
 城市物质转换 & $10^{21}$ & 原料 $7.02\times10^{11}$ kg/年 （假设） \\
 恒星光发电 & $9.989\times10^{23}$ & 太阳能设施 $1.273\times10^{22}$ kg \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
-该组合案例中，除燃料和设备建设之外的经济成本尚无法估计。认知计算、光压运输、结构扩建、生命维持和维护是电力用项，与能源来源占比是不同维度。需避免需求重复计算，满足 $\alpha_c+\alpha_b+\alpha_{build}+\alpha_{life}+\alpha_{other}\leq1$。以地球半径计算，其表面积约为 $5.10\times10^{14}$ m\textsuperscript{2}。若在地球上消费 $10^{16}$ W 并以热排放，则平均新增约 19.6 W/m\textsuperscript{2}。这不是气候安全阈值，只是说明为何需要把大规模功率的使用分散到太空的热收支例子。
+该组合案例中，除燃料和设备建设之外的经济成本尚无法估计。认知计算、光压运输、结构扩建、生命维持和维护是电力用项，与能源来源占比是不同维度。需避免需求重复计算，满足 $\alpha_c+\alpha_b+\alpha_{build}+\alpha_{life}+\alpha_{other}\leq1$。以地球半径计算，其表面积约为 $5.10\times10^{14}$ m²。若在地球上消费 $10^{16}$ W 并以热排放，则平均新增约 19.6 W/m²。这不是气候安全阈值，只是说明为何需要把大规模功率的使用分散到太空的热收支例子。
 
 \section*{5. 经济资本积累与商品配置}
 
@@ -265,8 +278,10 @@ U_{t+1}&=U_t+\max(0,\mu\Delta P_t-\zeta\mu D_t).
 累积采掘预算固定为水星质量的 10\%。只要折旧率维持 1\%、回收率维持 95\%，不可再生资源仍会耗用。模型中，当年未用完的回收物料不进入库存；现实物流则存在库存、跨年建设和维护延迟。
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{表 5.} 三种情景的输入值。资料：作者计算。}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L L}
+\begin{tabular}{llll}
 \toprule
 \textbf{输入} & \textbf{保守} & \textbf{中间} & \textbf{乐观} \\
 \midrule
@@ -277,7 +292,8 @@ U_{t+1}&=U_t+\max(0,\mu\Delta P_t-\zeta\mu D_t).
 年折旧率 & 1\% & 1\% & 1\% \\
 质量回收率 & 95\% & 95\% & 95\% \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
+\end{minipage}
 \end{center}
 
 情景中的年份不代表实现概率或统计置信区间。比较的是截至 5000 年的确定性条件轨迹。
@@ -285,8 +301,10 @@ U_{t+1}&=U_t+\max(0,\mu\Delta P_t-\zeta\mu D_t).
 \subsection*{6.2 结果与达标时间}
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{表 6.} 首次达到输出目标的年份。资料：作者计算。}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L L}
+\begin{tabularx}{\textwidth}{LLLL}
 \toprule
 \textbf{目标功率} & \textbf{保守} & \textbf{中间} & \textbf{乐观} \\
 \midrule
@@ -298,15 +316,22 @@ $1.1484\times10^{25}$ W & 未达到 & 未达到 & 未达到 \\
 $1.1484\times10^{26}$ W & 未达到 & 未达到 & 未达到 \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
 \textit{表：首次达到各项目标功率的公历年份（计算至 5000 年）。达到之后是否持续是另一问题。}
 
-!\href{https://raw.githubusercontent.com/ohhyeongeun/project-noos/main/research/stellar-energy-v0.3/results/capacity\_paths.png}{条件性输出路径与累计原生物质使用比例。图中标有 3600 年的垂线和 100\% 收集的理论线。为在对数轴显示 2100 年前的零功率，采用 $10^8$ W 作为绘图下限。}\{width=78\%\}
+\begin{center}
+\includegraphics[width=0.78\textwidth]{../results/capacity_paths.png}
+
+{\small 条件性输出路径与累计原生物质使用比例。图中标有 3600 年的垂线和 100\% 收集的理论线。为在对数轴显示 2100 年前的零功率，采用 $10^8$ W 作为绘图下限。}
+\end{center}
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{表 7.} 3600 年末各情景的数值。资料：作者计算。}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L L}
+\begin{tabularx}{\textwidth}{LLLL}
 \toprule
 \textbf{3600 年末指标} & \textbf{保守} & \textbf{中间} & \textbf{乐观} \\
 \midrule
@@ -321,6 +346,7 @@ $1.1484\times10^{26}$ W & 未达到 & 未达到 & 未达到 \\
 瓶颈 & 制造量 & 原生材料 & 原生材料 \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
 中间情景下，3600 年年 GDP 为 $4.06\times10^{27}$ 等值美元，账面总资本为 $1.73\times10^{28}$ 等值美元，约为初始假定总资本的 $4.87\times10^{13}$ 倍。保守、乐观情景的总资本增长倍数分别为 $1.07\times10^7$ 和 $1.97\times10^{20}$。这些巨大的数值是机械地维持外生 GDP 指数增长 1574 年的结果，不可视为独立的实体经济预测。物质先耗尽时，实际支出低于分配上限。
@@ -330,8 +356,10 @@ $1.1484\times10^{26}$ W & 未达到 & 未达到 & 未达到 \\
 \subsection*{6.3 敏感性与反推}
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{表 8.} 中间情景的敏感性。资料：作者计算。}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L}
+\begin{tabularx}{\textwidth}{LLL}
 \toprule
 \textbf{中间情景下的变化} & \textbf{3600 年功率 W} & \textbf{$10^{24}$ W 首次达到} \\
 \midrule
@@ -347,6 +375,7 @@ GDP 增长率 1\% & $1.13\times10^{21}$ & 4282 \\
 折旧率 0.2\% & $2.50\times10^{24}$ & 3269 \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
 同一终点年份的输出排序反转，是迅速耗尽物料预算的政策造成的，并不意味着总是晚建更好。应该将生产期间提供的累计使用价值与维持及替换损失合并评估。其他单变量测试（项目预算 1\%、制造能耗增至 100 倍等）附在 CSV 中。我们还为保守和中间情景计算了从 3600 年起将外生“赠予技术”持续投入为 $10^{21}$ W 辅助电力的情况。若该辅助电力仅放宽可用建设用能约束，则两种情景在 3600 年的太阳能功率不变，因为瓶颈在制造能力和新增材料。外生技术自身的发电资本和燃料未纳入该敏感性计算，故这不是对整个系统的经济性评估。结果反映输入不确定性的局部敏感性；未估计分布，无法给出达标概率。
@@ -366,8 +395,10 @@ N\leq\min\left(\frac{P_c}{p_d},\frac R{r_d},\frac H{m_d},\frac Q{h_d},\frac B{b_
 人类全脑仿真实际所需功率未知。若只按电力考量，把全部净输出的 10\% 分配给认知资源，则：
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{表 9.} 各输出下数字个体数量的上限。资料：作者计算。}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L L}
+\begin{tabularx}{\textwidth}{LLLL}
 \toprule
 \textbf{总净输出} & \textbf{100 W/个体} & \textbf{1 kW/个体} & \textbf{10 kW/个体} \\
 \midrule
@@ -377,6 +408,7 @@ $10^{24}$ W & $10^{21}$ & $10^{20}$ & $10^{19}$ \\
 $1.1484\times10^{26}$ W & $1.15\times10^{23}$ & $1.15\times10^{22}$ & $1.15\times10^{21}$ \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
 例如，在中间情景的 3600 年，以 1 kW 为单位个体的功率，得到约 $2.20\times10^{20}$ 个计算个体的仅电力上界。这不是“人类人口”、意识数量或现实智能个体数量。现代数据中心在 2024 年消耗 415 TWh [23]。大规模使用 AI 需要远大于现在的电力、散热和计算基础设施，但硬件数量与资本倍数仍未确定。
@@ -396,8 +428,10 @@ $1.1484\times10^{26}$ W & $1.15\times10^{23}$ & $1.15\times10^{22}$ & $1.15\time
 以下阶段代表优先考核指标而非名义年份的验证计划，不保证某个年份，也不预测每项创新都会实现。
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{表 10.} 各阶段的验证目标。资料：作者计算。}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L}
+\begin{tabularx}{\textwidth}{LLL}
 \toprule
 \textbf{阶段} & \textbf{必要验证或目标} & \textbf{配套研究} \\
 \midrule
@@ -409,6 +443,7 @@ $1.1484\times10^{26}$ W & $1.15\times10^{23}$ & $1.15\times10^{22}$ & $1.15\time
 认知计算 & 实测支持功率、功能与认知任务及权利 & 全脑仿真的不确定性、冷却和通信建账 \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
 研究有如下局限。第一，太阳能设施的质量依据推导的几何和散热条件，但面密度没有工业实测支持；真实资源提取、精炼、运输、轨道控制和计算设备的质量可能更高。第二，模型把长期 GDP 作为外生输入，未证实可用电力和其他生产要素反过来制约 GDP 的双向内生关系。第三，磁单极子和全脑仿真缺乏估计技术成熟度、开发成功率与实现时点的经验依据，整体仿真因而只针对太阳能设施。第四，未估计到 3600 年为止的战争、治理、技术中断、生态约束和资源权利。第五，一个等值美元指标不能完整反映乘数效应、未来资本的质变、劳动、消费与不平等。
@@ -420,6 +455,8 @@ $1.1484\times10^{26}$ W & $1.15\times10^{23}$ & $1.15\times10^{22}$ & $1.15\time
 某种假想能源存在，与文明具备利用它的能力，是两个不同问题。以 3600 年代的 $10^{24}$ W 为条件目标，不仅要求相对当前电力实现约 1.70\% 的长期复合增长，也须把设施、工业、回收体系和资本扩大至远超今天的量级。在特定资源预算之下，物质预算和折旧可能先于恒星辐射功率成为瓶颈。这一物理经济结论不依赖尚不知能否实现的磁单极子物质转换。文明的最大规模不能只用一个电力数字表达，而要以可用质量、资本、热、时间、运输与认知资源的一组约束来描述。
 
 \textbf{数据与代码可用性：}纳入复现资料包。原代码为 Apache 2.0，原稿及生成结果为 CC BY 4.0。文献检索、模型设计、代码、计算、证明和论文撰写大量使用了 ChatGPT。这是一项根据用户研究指示构建的条件性模型，不主张由独立人类研究人员复现或通过同行评审。最初概念基于匿名贡献者的构想，尚需进一步专业评估。
+
+2026 年 12 月 26 日修订时，使用 Claude（Anthropic）核对参考文献，补充表题并恢复缺失的插图。
 
 \section*{参考文献}
 
@@ -433,23 +470,23 @@ $1.1484\times10^{26}$ W & $1.15\times10^{23}$ & $1.15\times10^{22}$ & $1.15\time
   \item Caltech (2024). Space Solar Power Project Ends First In-Space Mission with Successes and Lessons. \href{https://www.caltech.edu/about/news/space-solar-power-project-ends-first-in-space-mission-with-successes-and-lessons}{Institutional report}.
   \item Wright, J. T. (2023). Application of the Thermodynamics of Radiation to Dyson Spheres as Work Extractors and Computational Engines and Their Observational Consequences. \textit{Astrophysical Journal} 956, 34. \href{https://doi.org/10.3847/1538-4357/acf44f}{DOI}.
   \item Gao, R., Kelzenberg, M. D., \& Atwater, H. A. (2024). Dynamically stable radiation pressure propulsion of flexible lightsails for interstellar exploration. \textit{Nature Communications} 15, 4203. \href{https://doi.org/10.1038/s41467-024-47476-1}{DOI}.
-  \item Michaeli, L. et al. (2025). Direct radiation pressure measurements for lightsail membranes. \textit{Nature Photonics} 19, 369--377. \href{https://doi.org/10.1038/s41566-024-01605-w}{DOI}.
-  \item Dorkenwald, S. et al. (2024). Neuronal wiring diagram of an adult brain. \textit{Nature} 634, 124--138. \href{https://doi.org/10.1038/s41586-024-07558-y}{DOI}.
+  \item Michaeli, L. et al. (2025). Direct radiation pressure measurements for lightsail membranes. \textit{Nature Photonics} 19, 369–377. \href{https://doi.org/10.1038/s41566-024-01605-w}{DOI}.
+  \item Dorkenwald, S. et al. (2024). Neuronal wiring diagram of an adult brain. \textit{Nature} 634, 124–138. \href{https://doi.org/10.1038/s41586-024-07558-y}{DOI}.
   \item Sandberg, A., \& Bostrom, N. (2008). Whole Brain Emulation: A Roadmap. Technical Report 2008-3, University of Oxford. \href{https://ora.ox.ac.uk/objects/uuid\%3Aa6880196-34c7-47a0-80f1-74d32ab98788}{Repository}.
-  \item Romer, P. M. (1990). Endogenous Technological Change. \textit{Journal of Political Economy} 98, S71--S102. \href{https://doi.org/10.1086/261725}{DOI}.
-  \item Acemoglu, D. (2025). The simple macroeconomics of AI. \textit{Economic Policy} 40, 13--58. \href{https://doi.org/10.1093/epolic/eiae042}{DOI}.
+  \item Romer, P. M. (1990). Endogenous Technological Change. \textit{Journal of Political Economy} 98, S71–S102. \href{https://doi.org/10.1086/261725}{DOI}.
+  \item Acemoglu, D. (2025). The simple macroeconomics of AI. \textit{Economic Policy} 40, 13–58. \href{https://doi.org/10.1093/epolic/eiae042}{DOI}.
   \item NASA NSSDC. Sun Fact Sheet. \href{https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html}{Data}.
   \item Canadian Space Agency. Mercury planet. \href{https://www.csa-asc.gc.ca/eng/astronomy/solar-system/mercury.asp}{Data}.
   \item UNEP International Resource Panel (2024). Global Resources Outlook 2024, section 2.3.1. \href{https://www.unep.org/en/publications/report/global-resources-outlook-2024}{Report}.
-  \item Parkin, K. L. G. (2018). The Breakthrough Starshot system model. \textit{Acta Astronautica} 152, 370--384. \href{https://doi.org/10.1016/j.actaastro.2018.08.035}{DOI}.
+  \item Parkin, K. L. G. (2018). The Breakthrough Starshot system model. \textit{Acta Astronautica} 152, 370–384. \href{https://doi.org/10.1016/j.actaastro.2018.08.035}{DOI}.
   \item World Bank. GDP (current US\$), World, 2025. \href{https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=1W}{WDI NY.GDP.MKTP.CD}.
   \item World Bank. Gross fixed capital formation (current US\$), World, 2024. \href{https://data.worldbank.org/indicator/NE.GDI.FTOT.CD?locations=1W}{WDI: fixed capital}.
   \item IEA (2025). World Energy Investment 2025: executive summary. \href{https://www.iea.org/reports/world-energy-investment-2025/executive-summary}{Report}.
   \item IEA (2026). Electricity Mid-Year Update 2026: executive summary. \href{https://www.iea.org/reports/electricity-mid-year-update-2026/executive-summary}{Report}.
   \item IEA (2025). Energy and AI: executive summary. \href{https://www.iea.org/reports/energy-and-ai/executive-summary}{Report}.
-  \item Landauer, R. (1961). Irreversibility and heat generation in the computing process. \textit{IBM Journal of Research and Development} 5, 183--191. \href{https://doi.org/10.1147/rd.53.0183}{DOI}.
+  \item Landauer, R. (1961). Irreversibility and heat generation in the computing process. \textit{IBM Journal of Research and Development} 5, 183–191. \href{https://doi.org/10.1147/rd.53.0183}{DOI}.
 \end{enumerate}
 
-
 \textbf{简体中文译本说明：}译自 ohhyeongeun 的 Project NOOS \href{https://github.com/ohhyeongeun/project-noos/blob/main/research/stellar-energy-v0.3/manuscript/paper.md}{公开工作稿 v0.3}，原稿许可为 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}。译本保留资料出处与条件性限定；翻译不构成独立复现、同行评审或机构认可。
+
 \end{document}

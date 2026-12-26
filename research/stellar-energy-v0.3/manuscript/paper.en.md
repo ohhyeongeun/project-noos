@@ -37,6 +37,8 @@ The literature review is exploratory and narrative. It prioritizes public schola
 
 ## 1.1 Levels of Evidence
 
+**Table 1.** Established evidence and unmet conditions by field. Source: works cited in the table.
+
 | Field | Established knowledge and recent evidence | Conditions still unmet |
 |:---|:---|:---|
 | Fusion | NIF target gain above unity [1]; research on tritium inventories and trapping [2] | Plant-wide net electricity, sustained operation, and fuel self-sufficiency |
@@ -67,6 +69,8 @@ $$
 Here $\eta_m$ is the product of the fraction of the feedstock rest mass released and the efficiency of recovering that energy as net electricity. $E=mc^2$ does not guarantee that rest energy can be extracted. Callan–Rubakov-type catalysis is model-dependent, and observational searches do not establish detection. [3–6] Let $N_M$ denote the number of catalysts, $r$ the average reaction rate per catalyst, and $E_r$ the recoverable energy per reaction; then $P_m\leq N_MrE_r$. Using the proton rest-energy ceiling of about $1.50\times10^{-10}$ J per reaction and assuming 50% recovery, 1 TW of electricity would require about $1.33\times10^{22}$ reactions per second. Without experimental estimates of reaction rates, catalyst availability, reaction products, recoverable energy, and uptime, the number of catalysts, construction cost, and development timeline cannot be estimated.
 
 Rest-mass conversion assuming 50% net efficiency:
+
+**Table 2.** Feedstock mass for matter conversion at 50% net efficiency. Source: author's calculation.
 
 | Net output | Daily feedstock mass | Annual feedstock mass |
 |---:|---:|---:|
@@ -108,6 +112,8 @@ $$
 
 The collector areal mass $\rho_c$ is assumed to be 5 kg/m² and the radiator areal mass $\rho_r$ to be 1 kg/m² of effective emitting area. The resulting mass coefficient is $\mu=0.0127484$ kg/W, requiring about 78.4 W/kg of effective specific power. The 600 K radiator temperature is for high-temperature processes and does not imply that a 300 K computing device can be cooled with such a radiator. A heat pump would add a power requirement. Reducing the radiator temperature to 300 K increases the required radiator area sixteenfold and the total mass coefficient to 0.0203082 kg/W.
 
+**Table 3.** Collector area, radiator area and installed mass by output. Source: author's calculation.
+
 | Net output W | Collector area m² | Radiator area m² | Installed mass kg |
 |---:|---:|---:|---:|
 | $10^{16}$ | $2.45\times10^{13}$ | $5.04\times10^{12}$ | $1.27\times10^{14}$ |
@@ -137,6 +143,8 @@ For an ideal, perfectly reflecting sail in the nonrelativistic regime, optical p
 Modern experiments have measured radiation pressure on thin membranes [10], but do not establish large-scale transport. High-power beam stability, diffraction, large-optics costs, sail heating, route safety, deceleration and reuse, actual transit speeds, and transport demand require separate infrastructure accounts. Starshot system costing [18] is an example of conditional cost optimization, not a validated prediction of future prices.
 
 **Illustrative allocation:** Of $10^{24}$ W in net output, 0.01% comes from fusion, 0.1% from matter conversion, and 99.89% from solar power. These shares are arbitrary, intended only to quantify the scenario's separation of energy sources by scale.
+
+**Table 4.** Example allocation of power by source. Source: author's calculation.
 
 | Source | Power W | Fuel or infrastructure requirement |
 |---|---:|---|
@@ -195,6 +203,8 @@ Here $\tau_y=31{,}557{,}600$ s/yr, $\beta=0.15$ is the fraction of generated pow
 
 The cumulative virgin extraction budget is fixed at 10% of Mercury's mass. As long as depreciation remains at 1% and recovery at 95%, virgin resources are depleted. Recovered materials not usable in the current year are not banked. Real logistics involve storage, multi-year construction, and servicing delays.
 
+**Table 5.** Inputs of the three scenarios. Source: author's calculation.
+
 | Input | Conservative | Intermediate | Optimistic |
 |:---|---:|---:|---:|
 | Annual real GDP growth | 1% | 2% | 3% |
@@ -208,6 +218,8 @@ Scenario dates are not probabilities or statistical confidence intervals. The an
 
 ## 6.2 Results and Time to Reach Targets
 
+**Table 6.** First year each output target is reached. Source: author's calculation.
+
 | Output target | Conservative | Intermediate | Optimistic |
 |:---|---:|---:|---:|
 | $10^{16}$ W | 2958 | 2533 | 2382 |
@@ -220,6 +232,8 @@ Scenario dates are not probabilities or statistical confidence intervals. The an
 *Table: First year each output target is reached (CE, model evaluated through 5000). Sustaining it after that date is a separate question.*
 
 ![Conditional output trajectories and cumulative virgin material use. The plot marks year 3600 and the theoretical 100%-capture ceiling. Zero output before 2100 is displayed at a plot floor of $10^8$ W on the logarithmic axis.](../results/capacity_paths.png){width=78%}
+
+**Table 7.** Scenario values at the end of 3600. Source: author's calculation.
 
 | End-of-3600 value | Conservative | Intermediate | Optimistic |
 |:---|---:|---:|---:|
@@ -238,6 +252,8 @@ Under intermediate assumptions, annual GDP in 3600 is $4.06\times10^{27}$ dollar
 Through 5000, the intermediate scenario peaks at $2.54\times10^{24}$ W in 3317, while the optimistic scenario peaks at $2.56\times10^{24}$ W in 2875. Earlier installations in the optimistic scenario incur depreciation losses for longer before 3600. Without virgin material, 5% of retired equipment, or 0.05% of all installed mass per year, is unrecovered, reducing the fleet. Optimization should therefore consider attainment dates, long-term maintenance, and cumulative generation together rather than maximizing growth alone.
 
 ## 6.3 Sensitivity and Reverse Calculations
+
+**Table 8.** Sensitivity of the intermediate scenario. Source: author's calculation.
 
 | Change from intermediate scenario | 3600 output W | First attainment of $10^{24}$ W |
 |:---|---:|---:|
@@ -268,6 +284,8 @@ $$
 
 The actual power requirements for human whole-brain emulation are unknown. If 10% of total net power is assigned to cognition and electrical power is the only constraint, the following bounds apply.
 
+**Table 9.** Upper bound on digital agents by output. Source: author's calculation.
+
 | Total net power | 100 W/agent | 1 kW/agent | 10 kW/agent |
 |---:|---:|---:|---:|
 | $10^{16}$ W | $10^{13}$ | $10^{12}$ | $10^{11}$ |
@@ -291,6 +309,8 @@ The verification file is `lean/Bounds.lean`. The Lean compiler returned exit cod
 
 The following verification plan prioritizes measurable milestones, not calendar dates. Neither the dates nor the realization of all innovations are guaranteed or forecast.
 
+**Table 10.** Validation targets by stage. Source: author's calculation.
+
 | Stage | Required demonstration or target | Related research |
 |:---|:---|:---|
 | Present to 2100 (assumed) | Plant-level net energy and tritium self-sufficiency; orbital power transmission and durability | Develop experimental datasets for energy, costs, and resources |
@@ -309,6 +329,8 @@ Future work should (I) link material-specific flows and heat to multisector inpu
 The existence of a hypothetical energy source and a civilization's capacity to use it are distinct questions. The conditional 3600s target of $10^{24}$ W calls for about 1.70% long-run compound growth from today's electricity baseline and for unprecedented expansion of infrastructure, industrial capacity, recycling, and capital. With a finite resource budget, available materials and depreciation may bind before stellar output does. This physical-economic conclusion does not depend on the unproven adoption of monopole-catalyzed conversion. The maximum scale of civilization is best expressed as a set of simultaneous constraints involving mass, capital, heat, time, transport, and cognitive resources, rather than as a single power figure.
 
 **Data and code availability:** Included in the replication package. Original code: Apache 2.0. Manuscript and generated results: CC BY 4.0. ChatGPT was used substantially for literature searches, model design, coding, computation, proof development, and writing. This is a conditional model based on the user's research direction and does not claim independent human replication or peer review. The initial concept came from an anonymous contributor. Further expert assessment is needed.
+
+In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliography, add table captions and restore a missing figure.
 
 # References
 
