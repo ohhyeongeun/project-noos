@@ -1,0 +1,153 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{AutoFakeSlant=true}
+\usepackage{graphicx,booktabs,array,tabularx,xcolor,enumitem}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xurl}
+\linespread{1.2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\renewcommand{\refname}{参考文献}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\usepackage{float,multirow}
+\xeCJKsetup{CJKspace=false}
+\usepackage{listings}\setcitestyle{numbers,square}
+
+\title{仅看峰值热量并不够：\\对Frontier超级计算机作考虑数据缺口的热积压回放}
+\author{吴贤根（Hyeon-Geun Oh）\\ 清州大学地籍学科，韩国清州\\ \small ORCID: \href{https://orcid.org/0009-0007-6327-2520}{0009-0007-6327-2520}}
+\date{首次发布：2026年12月16日。Project NOOS研究手稿草稿，第2次修订，未经同行评审\\[2pt] \small 中文译本；内容如有出入，以英文版为准}
+\begin{document}
+\maketitle
+\begin{center}
+  \small
+  许可：\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}。人工智能辅助了起草、编码与分析；Claude（Anthropic）协助准备了本中文译本。\\[4pt]
+  \textbf{关键词：}高性能计算；液冷；废热；热缓冲；缺失数据；可重复性
+\end{center}
+
+\begin{abstract}
+按负荷百分位数选定的冷却容量，限制了该容量被超过的频率，但百分位数并不说明在持续超出期间会积累多少热量。本文把确定性的十分钟热积压模型，应用于已发表的2023年Frontier数据集中经重构的二次回路热负荷，共49,869个保留观测值。回放采用52个连续的观测区段，对2,691个缺失时隙既不插补，也不以零填充。在恒定排热容量为14.703~MW（观测的第95百分位数）时，最大理想积压为59.71~MWh，最长连续超出持续230~分钟。在20~MW时，这两个量分别降至5.98~MWh与100~分钟。对10~MWh的理想缓冲，本回放所需最小恒定排热容量的数值区间为19.10576--19.10657~MW。在另行进行的时间留出检验中，将容量固定为1月至9月的p95（14.859~MW），按第四季度的实际顺序得到57.24~MWh，而对相同读数作999次月内置换的中位数为2.75~MWh。这些估计刻画的是在乐观的区段初始化与理想化热平衡下的观测热应力，并不确立年度可靠性、所需安装硬件或热回收系统的性能。
+\end{abstract}
+
+\section{引言}
+
+液冷高性能计算（HPC）系统提供随时间变化的低品位热源。Frontier数据说明论文记录了该设施的冷却拓扑，并提供可支持废热研究的时间分辨测量 \citep{sun2024frontier,grant2024frontier}。若以均值或第95百分位数等边际负荷汇总来选定容量，运行者并不能由此得知过量热负荷会持续多久。相同的读数以不同顺序排列，百分位数相同，却可能产生不同的累积积压。
+
+本研究估计，当热量可以在相继的时段之间结转时，有多少负荷会超过假想的恒定排热容量。本文的贡献在于对公开的Frontier轨迹作可重复的应用，明确处理数据缺口，并仅在观测区段上计算容量与缓冲的权衡。取正部的递推式是标准的排队论构造 \citep{lindley1952queues}；本文的贡献并不是新的排队论定理。
+
+\section{数据与测量边界}
+
+资料来源是\citet{sun2024frontier}所述、由\citet{grant2024frontier}存档的2023年Frontier工作簿。本文使用该工作簿的固定公开镜像。所分析副本的SHA-256校验和为
+\begin{center}
+  \texttt{\small 56a48dd66382896890dfc2e4940ec90f894bb85795ee8e85ea2708dda05796bf}。
+\end{center}
+所分析文件的MD5校验和（\texttt{f1832f7215e529f12f38d4087620d6e2}）与\href{https://api.figshare.com/v2/articles/24391240/versions/4}{Figshare v4 API}公布的校验和一致；本文未另行下载规范文件作逐字节比较。代码与文件来源由\citep{ohhyeongeun2026noos}所引存储库提交固定；输入工作簿不随代码再分发。
+
+负荷代理是三个二次冷却子回路带符号热传递率之和，由流量与供回水温差重构而得。仅在本回放中，将68个负的净样本置为零；带符号的观测平衡保持不变。所得序列是受监测冷却边界的代理，而不是设施总用电量、产生的全部热量，或在有用温度下可回收的热量。
+
+十分钟网格共有52,560个时隙。其中49,869个有观测值，2,691个（5.12\%，即448.5~小时）缺失，形成52个不间断区段。资料来源在数据集层面把维护与停机描述为数据缺失的原因，但没有为每个缺口指明原因。主回放不假设缺失是随机的，也不跨缺口重构负荷。这样便把证据同关于未观测运行的假设分开。
+
+\section{模型与验证}
+
+设$q_t \ge 0$为第$t$个十分钟时段的负荷（MW），$C \ge 0$为恒定排热容量（MW），$\Delta = 1/6$~小时。每个区段都以空的理想储存开始。时段末的积压为
+\begin{equation}
+  E_0 = 0, \qquad E_t = \max\bigl(0,\, E_{t-1} + \Delta(q_t - C)\bigr).
+\end{equation}
+没有剩余积压时，未使用的排热容量被舍弃。除模型输入之外，理想缓冲吸收热量的速度不受限制，也没有储存损失。在模型中，每个观测时段代表区间平均值，不能分辨更短的尖峰。
+
+对$S_0 = 0$与$S_t = \Delta \sum_{i=1}^{t}(q_i - C)$，由归纳法得
+\begin{equation}
+  E_t = S_t - \min_{0 \le j \le t} S_j.
+\end{equation}
+归纳步取零与“$S_t$减去先前前缀最小值”二者中的较大者；这等价于把$S_t$自身也纳入该最小值。因此，峰值积压等于某一观测区段内任意连续区间上正累积超出量的最大值。提高$C$会减小每个非空区间的和，因此该最大值是非增的。由此可用二分法求出使峰值不超过给定理想储存上限的最小$C$；所报告的上端点在回放中是可行的。
+
+实现中，对每个报告的容量，都与独立的前缀最小值计算交叉核对，并在小型合成轨迹上以穷举区间法检查两种表述 \citep{ohhyeongeun2026noos}。已发布的代码存档在先前的验证中通过了35项软件测试。这些测试检查的是实现，而不是理想化模型的物理有效性。连续超出是指$q_t > C$的相继时段，不包括其后在$q_t \le C$时清除累积热量所用的时间。
+
+\subsection{按时间划分与顺序比较}
+
+上述描述性全年回放采用全年百分位数。为作另一项比较，本文把恒定排热容量固定为2023年1月至9月经截断的重构负荷的（含端点）第95百分位数（36,621个观测时段；2,691个缺失）。仅对其后的10月至12月窗口（13,248个时段；在该工作簿中为一个不间断观测区段）进行评估，划分点处积压从零开始。选定比较容量时，未使用任何第四季度测量值。
+
+本文把观测顺序同999次以固定种子生成的置换相比较，该置换在每个观测区段内打乱数值。第二种方案另取999次置换，在每个区段与日历月的交集内打乱，以保持各月特有的负荷分布。两种方案中，时间戳、缺口以及每个分层内负荷的多重集均保持固定；置换分层不会在月界处重置队列。两种方案都保持留出样本的均值、第95百分位数，以及超过固定容量的时段数。留出样本没有缺口，因此这一经验比较并不检验真实停机如何影响积压。置换代表的是假想的短期顺序丧失，而不是可实现的冷却排程。
+
+\section{结果}
+
+表~\ref{tab:capacity-backlog}报告在选定的恒定排热容量下，52个观测区段上的最大理想积压与最长连续超出。
+
+\begin{table}[htbp]
+  \centering
+  \caption{观测区段上的恒定排热容量、最大理想积压与最长连续超出。}
+  \label{tab:capacity-backlog}
+  \begin{tabular}{lrr}
+    \toprule
+    恒定排热容量 & 最大理想积压 & 最长连续超出 \\
+    \midrule
+    9.091~MW（观测均值） & 858.69~MWh & 16~小时40~分钟 \\
+    14.703~MW（观测p95） & 59.71~MWh  & 3~小时50~分钟 \\
+    15~MW                    & 55.00~MWh  & 3~小时50~分钟 \\
+    18~MW                    & 14.98~MWh  & 2~小时10~分钟 \\
+    20~MW                    & 5.98~MWh   & 1~小时40~分钟 \\
+    22~MW                    & 1.97~MWh   & 1~小时10~分钟 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+20~MW时的积压约为观测p95时的十分之一。在零缓冲情形下，容量必须与最大观测时段相当，约为26.338~MW。对10~MWh的理想缓冲，反算得到区间19.10576--19.10657~MW。该区间描述的是反算的数值分辨率，不是传感器精度，也不是置信区间。这些结果都不能外推到保留轨迹之外。
+
+\subsection{相同负荷，不同顺序}
+
+1月至9月的阈值为\textbf{14.859~MW}；第四季度负荷自身的p95为14.037~MW。在训练阈值下，13,248个留出时段中有480个（3.62\%）超过容量，观测序列与每个打乱序列均如此。表~\ref{tab:holdout-order}汇总按时间顺序的留出回放与两种置换参照分布的比较。
+
+\begin{table}[htbp]
+  \centering
+  \caption{第四季度按时间顺序的回放与置换参照分布。每种置换方案的数值基于999次抽取。方括号内为模拟指标的第5与第95百分位数，不是置信区间。}
+  \label{tab:holdout-order}
+  \begin{tabular}{lrr}
+    \toprule
+    留出顺序 & \shortstack[r]{峰值积压（MWh）：\\中位数 [p05, p95]} & \shortstack[r]{最长超出（分钟）：\\中位数 [p05, p95]} \\
+    \midrule
+    实际时间顺序                & 57.24              & 230 \\
+    区段内打乱           & 2.26 [1.91, 3.04]  & 20 [20, 30] \\
+    区段与月份内打乱 & 2.75 [2.19, 3.64]  & 30 [30, 40] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+即便是按月分层打乱所得的最大峰值也仅为5.47~MWh（打乱后的最长超出为70~分钟）；两种方案的999次实现中，没有一次达到观测的峰值或连续时长。实际峰值约为按月分层打乱中位数的20.8倍。这些是相对人为顺序参照的描述性比较，不是预注册的假设检验、因果估计或未来故障概率。
+
+\section{讨论与局限}
+
+对临时缓冲而言，相关的量是累积超出能量。例如，若缓冲从空开始，三小时内持续超出2~MW，会造成6~MWh的积累。而六次各为一小时、彼此隔开的1~MW事件，若缓冲在事件之间完全排空，则只需1~MWh。两者的总超出能量相同，但模型中所需的缓冲取决于超出何时到来，以及事件之间有多少排热容量可用。
+
+在缺口之后重置为零，使结果偏于乐观：对相同的观测负荷与排热规则，以非负积压开始一个区段，其轨迹相对于从空开始只会升高或保持不变。因此，若真实的初始积压为正，所报告的峰值就是同一模型下观测时刻峰值的下界。它不是对真实设施温度、热回收或年度可靠性的界限。缺失时隙与时段内尖峰都可能改变任何全年结果。由观测百分位数不能得出绝对误差或安全裕度。
+
+运行设计还需要实测温度、水力与换热器约束、现实的缓冲充放限制、随温度变化的回收、寄生功耗、故障情景以及独立验证。本研究只使用一个站点、一个年度，不对具体的冷却器或储热装置建模，也不推断其他设施的容量。顺序比较是回顾性的，取自同一站点与同一年度，其季度是在取得全年数据之后选定的。按月分层的置换仍会抹去小时与日的结构，且只把可交换性当作假想参照，而非关于物理负荷的主张。下一步分析应报告有界的缺口情景，并在另一站点或年度评估所选容量。
+
+\section{结论}
+
+对观测的Frontier轨迹，以第95百分位数作为恒定排热容量，模型中仍留下59.71~MWh的热积压。追踪按时间顺序的负荷，包括超出的持续时间与聚集程度，可以揭示单凭百分位数无法量化的应力。在同一站点的时间留出检验中，保持边际负荷分布不变而打乱顺序，会使该模型中的峰值大幅降低。这一可重复的热平衡，适于在更详细的工程评估之前筛选候选的容量—缓冲组合。
+
+\section*{可重复性}
+
+请在固定版本的存储库中，配备文档所载的输入工作簿与Python依赖，运行下列命令：
+\begin{lstlisting}[language=sh,basicstyle=\ttfamily\footnotesize,breaklines=true]
+python -m benchmarks.frontier_thermal_replay /path/to/pinned-frontier.xlsx --output results/frontier-thermal-replay.json
+python -m benchmarks.frontier_order_experiment /path/to/pinned-frontier.xlsx --output results/frontier-order-experiment.json
+python -m unittest discover -s tests -v
+\end{lstlisting}
+两张表均由校验和相符的副本生成。种子、计数、分布与全部模拟指标见\href{https://github.com/ohhyeongeun/project-noos/blob/main/results/frontier-order-experiment.json}{比较输出}。\href{https://github.com/ohhyeongeun/project-noos/blob/34a803956f2f5700df3d389fa01ac31c20206470/papers/frontier-thermal-replay-en.md}{手稿的首个修订版}仍可查阅。热回放未经Lean验证。
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

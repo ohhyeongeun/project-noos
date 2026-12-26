@@ -84,7 +84,7 @@ preserves missing intervals and does not size cooling hardware.
 
 ### Frontier research manuscript
 
-Read the [English draft](papers/frontier-thermal-replay-en.md) or [download the PDF](papers/frontier-thermal-replay-en.pdf). The draft is
+Read the [English draft](papers/frontier-thermal-replay-en.md) or [download the PDF](papers/frontier-thermal-replay-en.pdf). A [Chinese translation](papers/frontier-thermal-replay/paper.zh.pdf) is also available; the English text prevails. The draft is
 by `ohhyeongeun` ([ORCID 0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)),
 released under CC BY 4.0. It is not peer reviewed and does not replace the earlier working paper.
 
